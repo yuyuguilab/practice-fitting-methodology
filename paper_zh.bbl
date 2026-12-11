@@ -1,4 +1,4 @@
-\begin{thebibliography}{68}
+\begin{thebibliography}{77}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -29,10 +29,10 @@ David Silver and Richard~S. Sutton.
 
 \bibitem[Shumailov et~al.(2024)Shumailov, Shumaylov, Zhao, Papernot, Anderson,
   and Gal]{ref4}
-Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Nicolas Papernot, Rob Anderson,
+Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Nicolas Papernot, Ross Anderson,
   and Yarin Gal.
 \newblock {AI} models collapse when trained on recursively generated data.
-\newblock \emph{Nature}, 631:\penalty0 742--746, 2024.
+\newblock \emph{Nature}, 631:\penalty0 755--759, 2024.
 \newblock \doi{10.1038/s41586-024-07566-y}.
 
 \bibitem[Yu(2026{\natexlab{a}})]{ref5}
@@ -46,7 +46,7 @@ Yugui Yu.
   audit of failure data in {LLM} training, 2026{\natexlab{b}}.
 
 \bibitem[Sorensen et~al.(2026)]{ref7}
-Trevor Sorensen et~al.
+Taylor Sorensen et~al.
 \newblock Spectrum tuning: Post-training for distributional coverage and
   in-context steerability.
 \newblock In \emph{Proceedings of the International Conference on Learning
@@ -54,15 +54,38 @@ Trevor Sorensen et~al.
 
 \bibitem[{Datadog}(2026)]{ref8}
 {Datadog}.
-\newblock Teaching a 9{B} model to investigate production alerts.
+\newblock How we fine-tuned {Qwen3.5-9B} for change attribution in production
+  alerts.
 \newblock Datadog blog, 2026.
 \newblock URL
   \url{https://www.datadoghq.com/blog/ai/investigate-production-alerts}.
 \newblock September 23, 2026; accessed 2026-10-16.
 
-\bibitem[Longpre et~al.(2024{\natexlab{a}})]{ref9}
-Shayne Longpre et~al.
-\newblock Data authenticity, consent, and provenance for {AI} are all broken.
+\bibitem[Luo et~al.(2024)Luo, Sun, Xu, Zhao, Lin, Lou, Chen, Tang, and
+  Chen]{ref76}
+Haipeng Luo, Qingfeng Sun, Can Xu, Pu~Zhao, Qingwei Lin, Jianguang Lou, Shifeng
+  Chen, Yansong Tang, and Weizhu Chen.
+\newblock Arena learning: Build data flywheel for {LLMs} post-training via
+  simulated chatbot arena.
+\newblock arXiv preprint arXiv:2407.10627, 2024.
+
+\bibitem[Zhao et~al.(2025{\natexlab{a}})Zhao, Zhang, Su, Zhang, Su, Xu, Liu,
+  Han, Werner, Cheng, and Mehdad]{ref77}
+Cen Zhao, Tiantian Zhang, Hanchen Su, Yufeng Zhang, Shaowei Su, Mingzhi Xu,
+  Yu~Liu, Wei Han, Jeremy Werner, Claire~Na Cheng, and Yashar Mehdad.
+\newblock Agent-in-the-loop: A data flywheel for continuous improvement in
+  {LLM}-based customer support.
+\newblock In \emph{Proceedings of the 2025 Conference on Empirical Methods in
+  Natural Language Processing (EMNLP), Industry Track}, pages 1919--1930,
+  2025{\natexlab{a}}.
+\newblock \doi{10.18653/v1/2025.emnlp-industry.135}.
+
+\bibitem[Longpre et~al.(2024{\natexlab{a}})Longpre, Mahari, Obeng-Marnu,
+  Brannon, South, Kabbara, and Pentland]{ref9}
+Shayne Longpre, Robert Mahari, Naana Obeng-Marnu, William Brannon, Tobin South,
+  Jad Kabbara, and Sandy Pentland.
+\newblock Data authenticity, consent, and provenance for {AI} are all broken:
+  What will it take to fix them?
 \newblock MIT Generative AI Impact Initiative, 2024{\natexlab{a}}.
 \newblock URL \url{https://mit-genai.pubpub.org/pub/uk7op8zs}.
 
@@ -71,6 +94,82 @@ Shayne Longpre et~al.
 Shayne Longpre, Robert Mahari, Ariel Lee, Campbell Lund, et~al.
 \newblock Consent in crisis: The rapid decline of the {AI} data commons.
 \newblock In \emph{NeurIPS Datasets and Benchmarks Track}, 2024{\natexlab{b}}.
+
+\bibitem[Bommasani et~al.(2023)Bommasani, Klyman, Longpre, Kapoor, Maslej,
+  Xiong, Zhang, and Liang]{ref69}
+Rishi Bommasani, Kevin Klyman, Shayne Longpre, Sayash Kapoor, Nestor Maslej,
+  Betty Xiong, Daniel Zhang, and Percy Liang.
+\newblock The foundation model transparency index.
+\newblock arXiv preprint arXiv:2310.12941, 2023.
+
+\bibitem[Bommasani et~al.(2024{\natexlab{a}})Bommasani, Klyman, Longpre, Xiong,
+  Kapoor, Maslej, Narayanan, and Liang]{ref70}
+Rishi Bommasani, Kevin Klyman, Shayne Longpre, Betty Xiong, Sayash Kapoor,
+  Nestor Maslej, Arvind Narayanan, and Percy Liang.
+\newblock Foundation model transparency reports.
+\newblock In \emph{Proceedings of the AAAI/ACM Conference on AI Ethics and
+  Society (AIES)}, volume~7, pages 181--195, 2024{\natexlab{a}}.
+\newblock \doi{10.1609/aies.v7i1.31628}.
+
+\bibitem[Bommasani et~al.(2024{\natexlab{b}})Bommasani, Klyman, Kapoor,
+  Longpre, Xiong, Maslej, and Liang]{ref71}
+Rishi Bommasani, Kevin Klyman, Sayash Kapoor, Shayne Longpre, Betty Xiong,
+  Nestor Maslej, and Percy Liang.
+\newblock The 2024 foundation model transparency index.
+\newblock arXiv preprint arXiv:2407.12929, 2024{\natexlab{b}}.
+
+\bibitem[Zha et~al.(2025)Zha, Bhat, Lai, Yang, Jiang, Zhong, and Hu]{ref72}
+Daochen Zha, Zaid~Pervaiz Bhat, Kwei-Herng Lai, Fan Yang, Zhimeng Jiang,
+  Shaochen Zhong, and Xia Hu.
+\newblock Data-centric artificial intelligence: A survey.
+\newblock \emph{ACM Computing Surveys}, 57\penalty0 (5):\penalty0 1--42, 2025.
+\newblock \doi{10.1145/3711118}.
+
+\bibitem[Albalak et~al.(2024)Albalak, Elazar, Xie, Longpre, Lambert, Wang,
+  Muennighoff, Hou, Pan, Jeong, Raffel, Chang, Hashimoto, and Wang]{ref73}
+Alon Albalak, Yanai Elazar, Sang~Michael Xie, Shayne Longpre, Nathan Lambert,
+  Xinyi Wang, Niklas Muennighoff, Bairu Hou, Liangming Pan, Haewon Jeong, Colin
+  Raffel, Shiyu Chang, Tatsunori Hashimoto, and William~Yang Wang.
+\newblock A survey on data selection for language models.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\newblock arXiv:2402.16827.
+
+\bibitem[Soldaini et~al.(2024)Soldaini, Kinney, Bhagia, Schwenk, Atkinson,
+  et~al.]{ref74}
+Luca Soldaini, Rodney Kinney, Akshita Bhagia, Dustin Schwenk, David Atkinson,
+  et~al.
+\newblock Dolma: An open corpus of three trillion tokens for language model
+  pretraining research.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 15725--15788,
+  2024.
+\newblock arXiv:2402.00159.
+
+\bibitem[Penedo et~al.(2024)Penedo, Kydl{\'i}{\v{c}}ek, Ben~Allal, Lozhkov,
+  Mitchell, Raffel, von Werra, and Wolf]{ref75}
+Guilherme Penedo, Hynek Kydl{\'i}{\v{c}}ek, Loubna Ben~Allal, Anton Lozhkov,
+  Margaret Mitchell, Colin Raffel, Leandro von Werra, and Thomas Wolf.
+\newblock The {FineWeb} datasets: Decanting the web for the finest text data at
+  scale.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, pages 30811--30849, 2024.
+\newblock arXiv:2406.17557.
+
+\bibitem[Lai et~al.(2025)Lai, Liu, Gao, Cheng, Qi, Xu, Yao, Zhang, Du, Hou, Lv,
+  Huang, Dong, and Tang]{ref78}
+Hanyu Lai, Xiao Liu, Jun~Tao Gao, Jiale Cheng, Zehan Qi, Yifan Xu, Shuntian
+  Yao, Dan Zhang, Jinhua Du, Zhenyu Hou, Xin Lv, Minlie Huang, Yuxiao Dong, and
+  Jie Tang.
+\newblock A survey of post-training scaling in large language models.
+\newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
+  for Computational Linguistics (Volume 1: Long Papers)}, pages 2771--2791,
+  2025.
+\newblock \doi{10.18653/v1/2025.acl-long.140}.
+
+\bibitem[{DeepSeek-AI}(2026)]{ref20}
+{DeepSeek-AI}.
+\newblock {DeepSeek-V4.1-Flash}: Pushing the limits of {KV} cache compression.
+\newblock Technical report, DeepSeek, 2026.
 
 \bibitem[d'Aliberti et~al.(2026)d'Aliberti, Abdulhai, Druchyna, et~al.]{ref11}
 Liv~G. d'Aliberti, Marwa Abdulhai, Sofiia Druchyna, et~al.
@@ -90,22 +189,25 @@ Yuming Yang, Yang Nan, et~al.
 \newblock In \emph{Proceedings of the Annual Meeting of the Association for
   Computational Linguistics (ACL)}, 2025.
 
-\bibitem[Zhou et~al.(2025)]{ref14}
-Kevin Zhou et~al.
-\newblock Should {LLMs} be {WEIRD}? exploring representativeness bias and
-  discrimination in {LLMs}, 2025.
+\bibitem[Zhou et~al.(2025)Zhou, Constantinides, and Quercia]{ref14}
+Ke~Zhou, Marios Constantinides, and Daniele Quercia.
+\newblock Should {LLMs} be {WEIRD}? exploring {WEIRD}ness and human rights in
+  large language models.
+\newblock In \emph{Proceedings of the AAAI/ACM Conference on AI Ethics and
+  Society (AIES)}, volume~8, pages 2808--2820, 2025.
+\newblock \doi{10.1609/aies.v8i3.36761}.
 
 \bibitem[Phutane et~al.(2025)]{ref15}
-Mitisha Phutane et~al.
+Mahika Phutane et~al.
 \newblock {ABLEIST}: Intersectional disability bias in {LLM}-generated hiring
   scenarios, 2025.
 
-\bibitem[Baek(2026)]{ref16}
-Dongryeol~D. Baek.
+\bibitem[Baek et~al.(2026)]{ref16}
+Dongryeol~D. Baek et~al.
 \newblock {D-FUSEr}: Diverse failure, unified success via error-distribution
   shaping in {LLM} reasoning.
 \newblock In \emph{Proceedings of the International Conference on Machine
-  Learning (ICML)}, volume 306 of \emph{PMLR}, 2026.
+  Learning (ICML)}, 2026.
 
 \bibitem[{European Commission, AI Office}(2025)]{ref17}
 {European Commission, AI Office}.
@@ -125,11 +227,6 @@ Eric Han et~al.
 \newblock Sycophancy in {GPT-4o}: What happened and what we're doing about it.
 \newblock OpenAI, 2025.
 \newblock URL \url{https://openai.com/index/sycophancy-in-gpt-4o}.
-
-\bibitem[Xu et~al.(2026)]{ref20}
-Anyi Xu et~al.
-\newblock {DeepSeek-V4.1-Flash}: Pushing the limits of {KV} cache compression.
-\newblock Technical report, DeepSeek, 2026.
 
 \bibitem[Musk(2026)]{ref21}
 Elon Musk.
@@ -155,26 +252,26 @@ Elon Musk.
   \url{https://bughunters.google.com/blog/announcing-googles-new-ai-vulnerability-reward-program}.
 
 \bibitem[An et~al.(2023)]{ref24}
-Shuang An et~al.
+Shengnan An et~al.
 \newblock Learning from mistakes makes {LLM} better reasoner, 2023.
 
-\bibitem[Hao et~al.(2026)]{ref25}
-Hao et~al.
+\bibitem[Hao et~al.(2026)Hao, Jin, Liao, Liu, and Zhao]{ref25}
+Yupu Hao, Zhuoran Jin, Huanxuan Liao, Kang Liu, and Jun Zhao.
 \newblock Why multi-step tool-use reinforcement learning collapses and how
   supervisory signals fix it, 2026.
 
-\bibitem[Qiao et~al.(2026)]{ref26}
-Zheng Qiao et~al.
+\bibitem[{Xiaomi LLM-Core Team}(2026)]{ref26}
+{Xiaomi LLM-Core Team}.
 \newblock {MiMo-V2.6}: Scaling reinforcement learning towards self-improvement.
 \newblock Technical report, Xiaomi, 2026.
 
-\bibitem[Zeng et~al.(2026)]{ref27}
-Aohan Zeng et~al.
+\bibitem[{GLM-5-Team}(2026)]{ref27}
+{GLM-5-Team}.
 \newblock {GLM-5}: from vibe coding to agentic engineering.
 \newblock Technical report, Z.ai, 2026.
 
 \bibitem[Cao et~al.(2026)]{ref28}
-Rui Cao et~al.
+Ruisheng Cao et~al.
 \newblock {Qwen3-Coder-Next} technical report.
 \newblock Technical report, Alibaba (Qwen Team), 2026.
 
@@ -187,13 +284,13 @@ Rui Cao et~al.
 
 \bibitem[{SWE-bench maintainers}(2025)]{ref30}
 {SWE-bench maintainers}.
-\newblock Issue \#465: repository future-state leakage.
+\newblock Repo state loopholes during agentic evaluation ({Issue} \#465).
 \newblock GitHub, 2025.
 \newblock URL \url{https://github.com/SWE-bench/SWE-bench/issues/465}.
 \newblock Accessed 2026-10-16.
 
-\bibitem[{K Team (Moonshot AI)}(2026)]{ref31}
-{K Team (Moonshot AI)}.
+\bibitem[{Kimi Team}(2026)]{ref31}
+{Kimi Team}.
 \newblock Kimi {K3}: Open frontier intelligence.
 \newblock Technical report, Moonshot AI, 2026.
 
@@ -211,27 +308,27 @@ Daniel Barzilai and Ohad Shamir.
   (NeurIPS)}, 2025.
 
 \bibitem[Luo et~al.(2026)]{ref34}
-Xiao Luo et~al.
-\newblock Learning from synthetic data without model collapse, 2026.
+Xiaonan Luo et~al.
+\newblock Learning from synthetic data without model collapse in iterative
+  instruction tuning, 2026.
 
-\bibitem[{TechXplore}(2026{\natexlab{a}})]{ref35}
-{TechXplore}.
-\newblock Real-world {AI} collapse analysis: single real data point may avert
-  collapse in simple models.
-\newblock News report, 2026{\natexlab{a}}.
-\newblock URL
-  \url{https://techxplore.com/news/2026-05-real-world-ai-collapse-analysis.html}.
-\newblock May 2026; accessed 2026-10-16.
+\bibitem[Jangjoo et~al.(2026)Jangjoo, di~Sarra, Marsili, and Roudi]{ref35}
+Fariba Jangjoo, Giovanni di~Sarra, Matteo Marsili, and Yasser Roudi.
+\newblock Lost in retraining: Closed-loop learning and model collapse in
+  exponential families.
+\newblock \emph{Physical Review Letters}, 136\penalty0 (19):\penalty0 197301,
+  2026.
+\newblock \doi{10.1103/156q-3ngc}.
 
 \bibitem[Qin et~al.(2025)Qin, Dong, et~al.]{ref36}
 Zeyu Qin, Qingxiu Dong, et~al.
 \newblock Scaling laws of synthetic data for language models, 2025.
 
-\bibitem[Zhao et~al.(2025)]{ref37}
+\bibitem[Zhao et~al.(2025{\natexlab{b}})]{ref37}
 Andrew Zhao et~al.
 \newblock Absolute zero: Reinforced self-play reasoning with zero data.
 \newblock In \emph{Advances in Neural Information Processing Systems
-  (NeurIPS)}, 2025.
+  (NeurIPS)}, 2025{\natexlab{b}}.
 
 \bibitem[Tang et~al.(2026)]{ref38}
 Xinyu Tang et~al.
@@ -245,10 +342,9 @@ Feiyang Kang et~al.
 \newblock In \emph{Proceedings of the Conference on Empirical Methods in
   Natural Language Processing (EMNLP), main}, 2025.
 
-\bibitem[Shabgahi et~al.(2026)Shabgahi, Aghazadeh, Mirhoseini, and
-  Koushanfar]{ref40}
-Soheil~Zibakhsh Shabgahi, Pedram Aghazadeh, Azalia Mirhoseini, and Farinaz
-  Koushanfar.
+\bibitem[Zibakhsh~Shabgahi et~al.(2026)Zibakhsh~Shabgahi, Aghazadeh, and
+  Mirhoseini]{ref40}
+Soheil Zibakhsh~Shabgahi, Pedram Aghazadeh, and Azalia Mirhoseini.
 \newblock {ForTIFAI}: Fending off recursive training induced failure for {AI}
   model collapse.
 \newblock \emph{npj Artificial Intelligence}, 2:\penalty0 70, 2026.
@@ -275,33 +371,38 @@ Soheil~Zibakhsh Shabgahi, Pedram Aghazadeh, Azalia Mirhoseini, and Farinaz
   \url{https://blogs.vcu.edu/engineering/2026/09/17/watermarking-ai-generated-text-for-transparency-provenance-and-safety}.
 \newblock September 17, 2026; accessed 2026-10-16.
 
-\bibitem[{TechXplore}(2026{\natexlab{b}})]{ref44}
-{TechXplore}.
-\newblock {AI} image watermarks survive model training.
-\newblock News report, 2026{\natexlab{b}}.
-\newblock URL
-  \url{https://techxplore.com/news/2026-10-ai-image-watermarks-survive-durability.html}.
-\newblock October 2026; accessed 2026-10-16.
+\bibitem[Meintz et~al.(2026)Meintz, Shah, Zhao, Kerner, Boenisch, and
+  Dziedzic]{ref44}
+Michel Meintz, Maitri~Vignesh Shah, Bihe Zhao, Louis Kerner, Franziska
+  Boenisch, and Adam Dziedzic.
+\newblock Watermark degradation across model iterations.
+\newblock In \emph{Proceedings of the ACM Workshop on Information Hiding and
+  Multimedia Security ({IH}\&{MMSec})}, pages 177--182, 2026.
+\newblock \doi{10.1145/3785353.3815071}.
 
 \bibitem[Parmar et~al.(2024)Parmar, Satheesh, Patwary, Shoeybi, and
   Catanzaro]{ref45}
 Jupinder Parmar, Sanjev Satheesh, Mostofa Patwary, Mohammad Shoeybi, and Bryan
   Catanzaro.
-\newblock Reuse, don't retrain: A recipe for continued pretraining of large
-  language models, 2024.
+\newblock Reuse, don't retrain: A recipe for continued pretraining of language
+  models, 2024.
 
-\bibitem[Ibrahim et~al.(2024)]{ref46}
-Adam Ibrahim et~al.
+\bibitem[Ibrahim et~al.(2024)Ibrahim, Th{\'e}rien, Gupta, Richter, Anthony,
+  Lesort, Belilovsky, and Rish]{ref46}
+Adam Ibrahim, Benjamin Th{\'e}rien, Kshitij Gupta, Mats~L. Richter, Quentin
+  Anthony, Timoth{\'e}e Lesort, Eugene Belilovsky, and Irina Rish.
 \newblock Simple and scalable strategies to continually pre-train large
-  language models, 2024.
+  language models.
+\newblock \emph{Transactions on Machine Learning Research}, 2024.
+\newblock arXiv:2403.08763.
 
 \bibitem[Öncel et~al.(2026)Öncel, Ali, et~al.]{ref47}
 Fırat Öncel, Salman~Hussain Ali, et~al.
 \newblock Time-incremental continued pretraining of {LLMs}: Knowledge updates
   without catastrophic forgetting, 2026.
 
-\bibitem[Arnal et~al.(2026)]{ref48}
-Corentin Arnal et~al.
+\bibitem[Arnal et~al.(2026)Arnal, Cabannes, Cohen, Kempe, and Munos]{ref48}
+Charles Arnal, Vivien Cabannes, Taco Cohen, Julia Kempe, and Remi Munos.
 \newblock Efficient {RL} training for {LLMs} with experience replay, 2026.
 
 \bibitem[Fu et~al.(2025)]{ref49}
@@ -318,23 +419,24 @@ Wei Fu et~al.
 \newblock URL \url{https://mem0.ai/blog/state-of-ai-agent-memory-2026}.
 \newblock Accessed 2026-10-16.
 
-\bibitem[{Andreessen Horowitz}(2026)]{ref51}
-{Andreessen Horowitz}.
+\bibitem[Aubakirova and Bornstein(2026)]{ref51}
+Malika Aubakirova and Matt Bornstein.
 \newblock Why we need continual learning.
 \newblock a16z, 2026.
 \newblock URL \url{https://a16z.com/why-we-need-continual-learning}.
 \newblock April 2026; accessed 2026-10-16.
 
-\bibitem[Park et~al.(2024)Park, Rohrbach, and Choi]{ref52}
-Chansoo Park, Percy Rohrbach, and Yejin Choi.
-\newblock {RLHF} from heterogeneous feedback via personalization, 2024.
+\bibitem[Park et~al.(2024)Park, Liu, Kong, Zhang, et~al.]{ref52}
+Chanwoo Park, Mingyang Liu, Dingwen Kong, Kaiqing Zhang, et~al.
+\newblock {RLHF} from heterogeneous feedback via personalization and preference
+  aggregation, 2024.
 
 \bibitem[Huang et~al.(2024)]{ref53}
-Shauna Huang et~al.
+Saffron Huang et~al.
 \newblock Collective constitutional {AI}: Aligning a language model with public
   input.
 \newblock In \emph{Proceedings of the ACM Conference on Fairness,
-  Accountability, and Transparency (FAccT)}, 2024.
+  Accountability, and Transparency (FAccT)}, pages 1395--1417, 2024.
 \newblock \doi{10.1145/3630106.3658979}.
 
 \bibitem[{Anthropic}(2026{\natexlab{a}})]{ref54}
@@ -415,13 +517,6 @@ Rajarshi Chowdhury.
 \newblock Official site, 2026.
 \newblock URL \url{https://www.latamgpt.org/en}.
 \newblock Accessed 2026-10-16.
-
-\bibitem[{Qwen Team}(2026)]{ref65}
-{Qwen Team}.
-\newblock Qwen3.8-max.
-\newblock Official blog, 2026.
-\newblock URL \url{https://qwen.ai/blog?id=qwen3.8}.
-\newblock August 3, 2026; accessed 2026-10-16.
 
 \bibitem[Paniego(2026)]{ref66}
 Sergio Paniego.

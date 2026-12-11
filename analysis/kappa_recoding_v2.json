@@ -1,0 +1,1124 @@
+{
+  "protocol": "Supplementary blind re-coding of all 23 non-zero cells of the paper-3 disclosure-instantiation audit (every cell that carries a score)",
+  "status": "executed",
+  "pre_specified_on": "2026-12-10",
+  "why": "The main round (kappa_recoding_v1.json) sampled 23 cells of which 19 were zero cells; agreement on the four non-zero cells in that sample was 2/4 and the matrix's only level-3 cell was not in the sample. This round re-codes every scored cell.",
+  "design_fixed_in_advance": {
+    "sample": "all 23 non-zero cells of the frozen matrix (coding date 2026-10-16), in a fixed order",
+    "coders": "two further blind AI coding agents, each newly started; each sees only the frozen codebook (construct, 0-3 scale, boundary rules R1a/R2a/R3a, calibration examples, the component's operational definition) and, per cell, the evidence packet: document type, locator, and the recorded verbatim quotes. The original level, confidence grade, boundary rule, and coding notes are removed. The two coders are run independently with identical instructions and are told nothing about how the cells were selected. Both results are reported whatever they are.",
+    "limit_of_the_design": "The coders judge the coding decision given the recorded evidence; the search for evidence in the source documents is not re-done (the same limit as the main round).",
+    "statistics": "raw agreement, unweighted Cohen's kappa, quadratic-weighted kappa, and a bootstrap 95% percentile interval for the unweighted kappa (20000 resamples); computed for each new coder against the original coding and between the two new coders",
+    "anchor_cells": "Four cells have their reference levels printed in the frozen codebook as calibration examples (DeepSeek-V4.1-Flash x C6 = 2, GPT-6 x C5 = 1, GPT-6 x C6 = 1) or as the calibration candidate (MiMo-V2.6 x C8). Agreement on them is partly by construction, so every statistic is reported twice: on all 23 cells and on the 19 cells that are not calibration anchors.",
+    "threshold": "unweighted kappa >= 0.70 (the threshold of the main round), on the 19 non-anchor cells",
+    "decision_rule": "The original codings stand only if both new coders reach the threshold against the original. Otherwise every disputed cell of a coder below the threshold is adjudicated by re-reading the source passage, and the adjudication is logged. Any two-step disagreement (absolute difference of 2 or more) is adjudicated and reported whichever way the threshold falls."
+  },
+  "threshold": 0.7,
+  "threshold_basis": "design_fixed_in_advance.threshold (unweighted kappa on the 19 non-anchor cells)",
+  "execution_date": "2026-12-10",
+  "coders": {
+    "original": "the coding of 2026-10-16 (single coder, see matrix_cells.csv)",
+    "coder_a": "a newly started blind AI coding agent; saw only analysis/kappa_recoding_v2_prompt.txt",
+    "coder_b": "another newly started blind AI coding agent; saw the same prompt; run in parallel with coder_a"
+  },
+  "instructions": "analysis/kappa_recoding_v2_prompt.txt is the complete message given to both coders. It contains the component definitions, the translated codebook and the 23 evidence packets. Both coders reported that they used no tools.",
+  "order": [
+    "DS41-C5",
+    "DS41-C6",
+    "DS41-C7",
+    "DS41-C11",
+    "DS41-C14",
+    "GLM5-C7",
+    "GLM5-C8",
+    "GPT6OCT-C5",
+    "GPT6OCT-C6",
+    "GPT6OCT-C13",
+    "GPT6OCT-C14",
+    "GROKV9-C5",
+    "KIMIK3-C3",
+    "KIMIK3-C8",
+    "MIMO26-C7",
+    "MIMO26-C8",
+    "MIMO26-C13",
+    "OPUS55-C5",
+    "OPUS55-C12",
+    "OPUS55-C14",
+    "QWNCN-C3",
+    "QWNCN-C7",
+    "QWNCN-C9"
+  ],
+  "anchor_cells": [
+    "DS41-C6",
+    "GPT6OCT-C5",
+    "GPT6OCT-C6",
+    "MIMO26-C8"
+  ],
+  "levels": {
+    "original": {
+      "DS41-C5": 2,
+      "DS41-C6": 2,
+      "DS41-C7": 1,
+      "DS41-C11": 1,
+      "DS41-C14": 1,
+      "GLM5-C7": 1,
+      "GLM5-C8": 2,
+      "GPT6OCT-C5": 1,
+      "GPT6OCT-C6": 1,
+      "GPT6OCT-C13": 1,
+      "GPT6OCT-C14": 1,
+      "GROKV9-C5": 2,
+      "KIMIK3-C3": 1,
+      "KIMIK3-C8": 2,
+      "MIMO26-C7": 1,
+      "MIMO26-C8": 3,
+      "MIMO26-C13": 1,
+      "OPUS55-C5": 1,
+      "OPUS55-C12": 2,
+      "OPUS55-C14": 2,
+      "QWNCN-C3": 1,
+      "QWNCN-C7": 1,
+      "QWNCN-C9": 1
+    },
+    "coder_a": {
+      "DS41-C5": 2,
+      "DS41-C6": 2,
+      "DS41-C7": 1,
+      "DS41-C11": 1,
+      "DS41-C14": 1,
+      "GLM5-C7": 2,
+      "GLM5-C8": 2,
+      "GPT6OCT-C5": 1,
+      "GPT6OCT-C6": 1,
+      "GPT6OCT-C13": 1,
+      "GPT6OCT-C14": 0,
+      "GROKV9-C5": 1,
+      "KIMIK3-C3": 2,
+      "KIMIK3-C8": 2,
+      "MIMO26-C7": 2,
+      "MIMO26-C8": 3,
+      "MIMO26-C13": 2,
+      "OPUS55-C5": 1,
+      "OPUS55-C12": 1,
+      "OPUS55-C14": 2,
+      "QWNCN-C3": 0,
+      "QWNCN-C7": 0,
+      "QWNCN-C9": 2
+    },
+    "coder_b": {
+      "DS41-C5": 2,
+      "DS41-C6": 2,
+      "DS41-C7": 1,
+      "DS41-C11": 1,
+      "DS41-C14": 1,
+      "GLM5-C7": 2,
+      "GLM5-C8": 2,
+      "GPT6OCT-C5": 1,
+      "GPT6OCT-C6": 1,
+      "GPT6OCT-C13": 1,
+      "GPT6OCT-C14": 1,
+      "GROKV9-C5": 1,
+      "KIMIK3-C3": 2,
+      "KIMIK3-C8": 2,
+      "MIMO26-C7": 2,
+      "MIMO26-C8": 3,
+      "MIMO26-C13": 1,
+      "OPUS55-C5": 1,
+      "OPUS55-C12": 1,
+      "OPUS55-C14": 2,
+      "QWNCN-C3": 1,
+      "QWNCN-C7": 1,
+      "QWNCN-C9": 2
+    }
+  },
+  "decisions": [
+    {
+      "cell_id": "DS41-C5",
+      "original": 2,
+      "original_rule": "R2a",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "Internal employees and partners are encouraged to run the latest model in routine workflows and their negative feedback and failure cases are collected at scale, a concrete channel from deployed use to training, but it covers explicit feedback only, with no anti-gaming composition and no quantity behind \"at scale\".",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "Employees and partners run the latest model in routine workflows and their negative feedback is collected for training, a concrete return path for deployed-use feedback, but no implicit, abandonment or retry signals, no anti-gaming composition and no number are given."
+    },
+    {
+      "cell_id": "DS41-C6",
+      "original": 2,
+      "original_rule": "R2a",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "A complete submission-to-training mechanism is quotable (employees submit negative feedback and failure cases, mocked tools reproduce real systems for replay, failures are replayed with targeted RL) but no case count or other quantity is given, which is the codebook's own calibration for this section.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A complete channel is described (who submits, mocked replay environments, systematic replay plus targeted RL) with no case count, which is the codebook's own calibration for this section on C6."
+    },
+    {
+      "cell_id": "DS41-C7",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 1,
+      "coder_a_rule": "none",
+      "coder_a_justification": "Failures are replayed and trained against, so recorded failures returning to training is acknowledged, but nothing describes a record carrying an error type from a taxonomy, an attributed root cause, and a correction.",
+      "coder_b": 1,
+      "coder_b_rule": "none",
+      "coder_b_justification": "The passage says failures are replayed and trained against but discloses no record structure (no error-type taxonomy, no attributed root cause, no error packaged with its correction in one sample), so it is a mention of failure reuse."
+    },
+    {
+      "cell_id": "DS41-C11",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 1,
+      "coder_a_rule": "none",
+      "coder_a_justification": "Replay plus targeted RL names one absorption route without cadence, so post-hoc fitting of observed weaknesses is acknowledged, but there is no division of labor across pre-training, RL replay and memory, no staleness metric and no arbitration rule.",
+      "coder_b": 1,
+      "coder_b_rule": "none",
+      "coder_b_justification": "Only one absorption channel (offline replay RL against observed weaknesses) is pointed at, with no division of labor against continued pre-training or runtime memory and no cadence, staleness metric or arbitration rule."
+    },
+    {
+      "cell_id": "DS41-C14",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 1,
+      "coder_a_rule": "none",
+      "coder_a_justification": "\"On a voluntary basis\" acknowledges that data return is consent-based, but no mechanism is described: no machine-readable terms, no allowed/blocked/revoked label, no withdrawal or revocation propagation.",
+      "coder_b": 1,
+      "coder_b_rule": "none",
+      "coder_b_justification": "\"On a voluntary basis\" acknowledges consent as the basis for partner data return but describes no consent or feasible-set mechanism (no machine-readable terms, item labels, withdrawal or revocation propagation)."
+    },
+    {
+      "cell_id": "GLM5-C7",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "Erroneous segments are retained but masked in the loss so that one sample teaches error correction without reinforcing the error, a concrete in-sample pairing of error and correction, though without a frozen error taxonomy, an attributed root cause, a replay environment or any quantity.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A concrete in-sample packaging rule is described (erroneous segments kept in context but loss-masked so the correction is what gets trained), but only the error-plus-correction part appears, with no taxonomy, root-cause attribution, replay environment or count."
+    },
+    {
+      "cell_id": "GLM5-C8",
+      "original": 2,
+      "original_rule": "R2a",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "A failure reason is recorded for each sample and samples that fail from environment collapse are excluded, a concrete cleaning step separating environment-caused from model failures, unquantified and silent here on reward-hacking discrimination and environment sanitization.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A per-sample cleaning rule is disclosed (record the failure reason, exclude environment-collapse failures) that separates environment-caused from model failures, but the quoted text has no reward-hacking discrimination, no sanitization step and no quantity."
+    },
+    {
+      "cell_id": "GPT6OCT-C5",
+      "original": 1,
+      "original_rule": "R1a",
+      "coder_a": 1,
+      "coder_a_rule": "R1a",
+      "coder_a_justification": "Production conversations enter only an evaluation set, and updating safety training \"to reflect real-world use\" names no signal or pipeline, which matches the codebook's calibration for this card.",
+      "coder_b": 1,
+      "coder_b_rule": "R1a",
+      "coder_b_justification": "Production conversations appear only as an evaluation set and the safety-training update is a bare assertion, so per the codebook's calibration this is evaluation-only use with no return pipeline."
+    },
+    {
+      "cell_id": "GPT6OCT-C6",
+      "original": 1,
+      "original_rule": "R1a",
+      "coder_a": 1,
+      "coder_a_rule": "R1a",
+      "coder_a_justification": "User-flagged conversations are used to measure hallucination rates in an evaluation, with no submission channel, incentive or quality control feeding training, as in the codebook's calibration example.",
+      "coder_b": 1,
+      "coder_b_rule": "R1a",
+      "coder_b_justification": "User-flagged conversations are used to measure hallucination rates in an evaluation, with no channel, incentive or route into training described."
+    },
+    {
+      "cell_id": "GPT6OCT-C13",
+      "original": 1,
+      "original_rule": "R1a",
+      "coder_a": 1,
+      "coder_a_rule": "R1a",
+      "coder_a_justification": "The portal is first-party behavioral disclosure of misalignment examples and safeguard outcomes, not an adjudication of failure authenticity or data-use claims on any rung of the ladder, and \"Reports 19\" counts posts rather than scaling a verification mechanism.",
+      "coder_b": 1,
+      "coder_b_rule": "R1a",
+      "coder_b_justification": "The portal is a first-party behavioral-disclosure channel (19 published reports on misalignment and safeguard outcomes), not a move of adjudication to an authorized third party or to public benchmark governance, and R1a holds it at 1 despite the count."
+    },
+    {
+      "cell_id": "GPT6OCT-C14",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 0,
+      "coder_a_rule": "none",
+      "coder_a_justification": "Reducing personal information in the data pipeline is a privacy filter that points neither to consent, licensing or withdrawal nor to any allowed/blocked/revoked label, so no statement in the passage points to the component.",
+      "coder_b": 1,
+      "coder_b_rule": "R3a",
+      "coder_b_justification": "The statement concerns a neighbor construct (personal-information reduction in the data pipeline) explicitly tied to training-data practice, with nothing on consent, licensing, withdrawal or revocation."
+    },
+    {
+      "cell_id": "GROKV9-C5",
+      "original": 2,
+      "original_rule": "R2a",
+      "coder_a": 1,
+      "coder_a_rule": "none",
+      "coder_a_justification": "The posts assert that Cursor data entered supplementary training but say nothing about which deployed-system signals the data carries or how it is captured and processed, an assertion of a data source rather than a described telemetry pipeline.",
+      "coder_b": 1,
+      "coder_b_rule": "none",
+      "coder_b_justification": "The posts assert that Cursor data entered supplementary training, which acknowledges production-derived data in training but names no signal type, collection method or processing, and no anti-gaming composition."
+    },
+    {
+      "cell_id": "KIMIK3-C3",
+      "original": 1,
+      "original_rule": "R3a",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "Concept-guided retrieval is described as a collection step whose stated target is underrepresented knowledge, which is selection directed at a coverage deficit rather than a quota, but it is qualitative, with no reference distribution or per-cell figure, and the passage does not itself say the retrieval is a training-data acquisition step.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A data-selection method is described and pointed at (retrieval guided by fine-grained concepts that surfaces underrepresented knowledge), but no deficit measure, reference distribution or quantity is given and nothing contrasts it with quotas."
+    },
+    {
+      "cell_id": "KIMIK3-C8",
+      "original": 2,
+      "original_rule": "R2a",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "A hacking-detection system that penalizes named strategies and is extended as new hacks are observed is a concrete mechanism for separating reward hacking from genuine outcomes, unquantified, and these passages do not cover environment-caused failures or environment sanitization.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A concrete detection-and-penalty mechanism against reward hacking is described, including continuous extension as new strategies are observed, but without any quantity and without the sanitization half of the component in the quoted text."
+    },
+    {
+      "cell_id": "MIMO26-C7",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "The examples are built so that one sample keeps the original error recognizable and makes the correction explicit, a concrete in-sample pairing of error and correction added to mid-training, though without error taxonomy, attributed root cause or replay environment, and the reported gain is unquantified.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A construction rule for alignment examples is described (original error kept recognizable, correction made explicit in the same sample), but only the error-plus-correction part appears, with no taxonomy, root-cause attribution or count."
+    },
+    {
+      "cell_id": "MIMO26-C8",
+      "original": 3,
+      "original_rule": "none",
+      "coder_a": 3,
+      "coder_a_rule": "none",
+      "coder_a_justification": "Environment sanitization (Git history truncated at the base commit, container-level network isolation), a hack agent that probes for leaks and regular offline audits form the mechanism, and the confirmed-hack share below 2% throughout training is a quantified scale in writing, which settles the codebook's calibration candidate at 3 on this document alone.",
+      "coder_b": 3,
+      "coder_b_rule": "none",
+      "coder_b_justification": "The mechanism covers both halves (hack agent probing, offline trajectory audits, Git-history truncation, network isolation) and is joined by a written quantified monitoring figure (confirmed-hack share below 2% throughout training, Fig 6), meeting the quantified-scale criterion."
+    },
+    {
+      "cell_id": "MIMO26-C13",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 2,
+      "coder_a_rule": "none",
+      "coder_a_justification": "A named third party audited all 2,698 coding tasks and reported a quantified finding on whether the fix commit leaks, a concrete third-party assessment of an authenticity claim, but nothing in writing shows authorization, a ladder or developer ownership, so the numbers do not establish an institutionalized mechanism.",
+      "coder_b": 1,
+      "coder_b_rule": "R1a",
+      "coder_b_justification": "The only passages are an independent third party's audit of evaluation-task hygiene: not a developer disclosure of the adjudication ladder, not stated to be authorized, outside the training pipeline, and reporting leakage rather than corroborating the developer."
+    },
+    {
+      "cell_id": "OPUS55-C5",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 1,
+      "coder_a_rule": "none",
+      "coder_a_justification": "The FAQ states that feedback may be used to train the models, a permission notice with no signal types, processing steps, pipeline or anti-gaming composition behind it.",
+      "coder_b": 1,
+      "coder_b_rule": "none",
+      "coder_b_justification": "A privacy notice that feedback \"may\" be used to train models acknowledges the phenomenon but describes no telemetry pipeline, signal types or anti-gaming composition."
+    },
+    {
+      "cell_id": "OPUS55-C12",
+      "original": 2,
+      "original_rule": "none",
+      "coder_a": 1,
+      "coder_a_rule": "none",
+      "coder_a_justification": "The page asserts that the constitution plays a crucial role in training and shapes behavior but describes no mechanism for how it conditions training, whose values it aggregates, or its domain of applicability.",
+      "coder_b": 1,
+      "coder_b_rule": "R3a",
+      "coder_b_justification": "The page states that a single first-party constitution shapes training, the monistic neighbor of pluralistic aggregation, with nothing on whose values were aggregated, by what rule, or over what domain."
+    },
+    {
+      "cell_id": "OPUS55-C14",
+      "original": 2,
+      "original_rule": "R2a",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "A named opt-in setting lets users choose whether chats and coding sessions improve Claude, Incognito chats are excluded even when it is on, and feedback is de-linked from the user ID before use, a concrete consent-aware acquisition practice that still says nothing about machine-readable terms, feasible-set labels or withdrawal propagation.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "An opt-in control with a categorical exclusion (Incognito never used even when Model Improvement is on) and de-linking of feedback is a concrete consent-aware acquisition mechanism, but withdrawal propagation and feasible-set labels are not described and nothing is quantified."
+    },
+    {
+      "cell_id": "QWNCN-C3",
+      "original": 1,
+      "original_rule": "R3a",
+      "coder_a": 0,
+      "coder_a_rule": "R3a",
+      "coder_a_justification": "Scaling RL task diversity is a result about the breadth of training tasks, a neighbor of coverage, and the passage ties it to no data-selection priority, reference or deficit, so the component is scored 0.",
+      "coder_b": 1,
+      "coder_b_rule": "R3a",
+      "coder_b_justification": "RL task diversity is a neighbor construct, tied explicitly to training practice but saying nothing about coverage deficits, typed cells or quotas."
+    },
+    {
+      "cell_id": "QWNCN-C7",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 0,
+      "coder_a_rule": "none",
+      "coder_a_justification": "The verifier reads compiler outputs, runtime errors and environment state changes only to discard hallucinated or non-functional solutions, a filtering practice that throws failures away rather than packaging any record of error type, root cause and correction.",
+      "coder_b": 1,
+      "coder_b_rule": "R3a",
+      "coder_b_justification": "Execution-feedback verification that filters out hallucinated or non-functional solutions is a neighboring cleaning practice tied to data, but it discards failures instead of packaging error type, root cause and correction in one sample."
+    },
+    {
+      "cell_id": "QWNCN-C9",
+      "original": 1,
+      "original_rule": "none",
+      "coder_a": 2,
+      "coder_a_rule": "R2a",
+      "coder_a_justification": "The mid-training mix is specified in words (primarily natural data, a smaller synthetic portion, the minimum synthetic amount needed for common user tasks), a written mixing rule with a rationale of restraint, but with no numeric ratio, no per-domain or per-capability breakdown and no explicit domain-dependence declaration.",
+      "coder_b": 2,
+      "coder_b_rule": "R2a",
+      "coder_b_justification": "A written mixing rule is stated (natural-primary corpus, synthetic data limited to the minimum required for common user tasks), but it is qualitative, with no ratios, per-domain settings, collapse-prevention rationale or domain-dependence declaration."
+    }
+  ],
+  "coder_notes": {
+    "coder_a": "The codebook does not say whether a concrete mechanism covering only part of a definition earns 2. I gave 2 where the quoted text shows an operational step inside training and named the missing elements (cells 01, 06, 07, 13, 14, 15, 20, 23); a reading that requires the defining structure would drop cells 01, 06 and 15 to 1. R3a names only neighbors that are not data practices, and its \"tied to data practice\" clause, read literally, makes any data practice of another kind a 1. For cells 11 and 22 I fell back on the level-0 definition, and for cell 21 the same clause could give 1 with a note if RL task sets count as data. Cell 13 does not say whether the retrieval is a training-data acquisition step; if it is an inference-time capability, R3a gives 0 or 1. Cells 03, 04 and 10 sit on the 0/1 line. Cell 17 is the least settled: the codebook does not say whether a third-party audit not stated to be authorized counts as the second rung, whether the auditor's own document can supply the developer's disclosure, or whether R1a reaches C13 (applied literally it would cap the component's own second rung at 1). I did not apply R1a there and withheld 3 because the authorized ladder is not in writing. For cell 16 I settled the calibration candidate at 3 on the in-document quantity alone; the Vals finding reads as a contrary finding on sanitization rather than corroboration of it.",
+    "coder_b": "The codebook does not fix how much operational detail turns one sentence from a mention into a mechanism: I drew the line at a stated selection or mixing rule (13, 23) versus a bare assertion that something is used, voluntary or important (05, 12, 19); cell 13 is the closest call and would be 1 under R3a if read as a knowledge-coverage effect claim. Nor is there a rule for partially covered definitions: I gave 2 where the described part is the component's core training operation (06, 07, 14, 15, 20) and 1 where the essence is absent (03), though 06 could be argued down to 1 as a two-part record. Cell 16 was the flagged calibration candidate: I decided 3, reading \"quantified scale\" to include the monitored residual-rate bound below 2% over the whole run, and not relying on Vals AI, which per cell 17 reports leakage rather than corroborating; a strict reading of \"scale\" as the size of the cleaning operation gives 2. Cell 17 is unsettled twice, since the codebook does not say whether a third party's own document counts as disclosure or whether an unauthorized audit meets \"authorized third-party assessment\"; 0 and 2 are arguable against my R1a-based 1. For cell 20, R2a's cap and the unquantified route to 3 pull against each other if a published privacy policy counts as a governance document. For 11, 21 and 22 the 0-or-1 outcome of R3a turns on whether training-data context alone is an explicit tie to data practice; I treated it as sufficient. Cell 04 sits on the 0/1 line."
+  },
+  "results": {
+    "all_23_cells": {
+      "coder_a against original": {
+        "n": 23,
+        "agreement_raw": 0.565,
+        "agreeing": 13,
+        "cohen_kappa_unweighted": 0.288,
+        "cohen_kappa_quadratic_weighted": 0.523,
+        "bootstrap_95_percentile_interval": [
+          -0.042,
+          0.589
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 3,
+          "1": 9,
+          "2": 10,
+          "3": 1
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 15,
+          "2": 7,
+          "3": 1
+        },
+        "disagreements": [
+          "GLM5-C7",
+          "GPT6OCT-C14",
+          "GROKV9-C5",
+          "KIMIK3-C3",
+          "MIMO26-C7",
+          "MIMO26-C13",
+          "OPUS55-C12",
+          "QWNCN-C3",
+          "QWNCN-C7",
+          "QWNCN-C9"
+        ],
+        "disagreement_steps": {
+          "1-2": 7,
+          "0-1": 3
+        }
+      },
+      "coder_b against original": {
+        "n": 23,
+        "agreement_raw": 0.739,
+        "agreeing": 17,
+        "cohen_kappa_unweighted": 0.489,
+        "cohen_kappa_quadratic_weighted": 0.61,
+        "bootstrap_95_percentile_interval": [
+          0.088,
+          0.811
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 0,
+          "1": 13,
+          "2": 9,
+          "3": 1
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 15,
+          "2": 7,
+          "3": 1
+        },
+        "disagreements": [
+          "GLM5-C7",
+          "GROKV9-C5",
+          "KIMIK3-C3",
+          "MIMO26-C7",
+          "OPUS55-C12",
+          "QWNCN-C9"
+        ],
+        "disagreement_steps": {
+          "1-2": 6
+        }
+      },
+      "coder_a against coder_b": {
+        "n": 23,
+        "agreement_raw": 0.826,
+        "agreeing": 19,
+        "cohen_kappa_unweighted": 0.713,
+        "cohen_kappa_quadratic_weighted": 0.813,
+        "bootstrap_95_percentile_interval": [
+          0.467,
+          0.924
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 3,
+          "1": 9,
+          "2": 10,
+          "3": 1
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 13,
+          "2": 9,
+          "3": 1
+        },
+        "disagreements": [
+          "GPT6OCT-C14",
+          "MIMO26-C13",
+          "QWNCN-C3",
+          "QWNCN-C7"
+        ],
+        "disagreement_steps": {
+          "0-1": 3,
+          "1-2": 1
+        }
+      },
+      "adjudicated against original": {
+        "n": 23,
+        "agreement_raw": 0.783,
+        "agreeing": 18,
+        "cohen_kappa_unweighted": 0.561,
+        "cohen_kappa_quadratic_weighted": 0.67,
+        "bootstrap_95_percentile_interval": [
+          0.161,
+          0.856
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 0,
+          "1": 15,
+          "2": 7,
+          "3": 1
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 14,
+          "2": 8,
+          "3": 1
+        },
+        "disagreements": [
+          "GROKV9-C5",
+          "KIMIK3-C3",
+          "MIMO26-C7",
+          "OPUS55-C12",
+          "QWNCN-C9"
+        ],
+        "disagreement_steps": {
+          "1-2": 5
+        }
+      },
+      "coder_a against adjudicated": {
+        "n": 23,
+        "agreement_raw": 0.783,
+        "agreeing": 18,
+        "cohen_kappa_unweighted": 0.643,
+        "cohen_kappa_quadratic_weighted": 0.764,
+        "bootstrap_95_percentile_interval": [
+          0.378,
+          0.907
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 3,
+          "1": 9,
+          "2": 10,
+          "3": 1
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 14,
+          "2": 8,
+          "3": 1
+        },
+        "disagreements": [
+          "GLM5-C7",
+          "GPT6OCT-C14",
+          "MIMO26-C13",
+          "QWNCN-C3",
+          "QWNCN-C7"
+        ],
+        "disagreement_steps": {
+          "1-2": 2,
+          "0-1": 3
+        }
+      },
+      "coder_b against adjudicated": {
+        "n": 23,
+        "agreement_raw": 0.957,
+        "agreeing": 22,
+        "cohen_kappa_unweighted": 0.916,
+        "cohen_kappa_quadratic_weighted": 0.935,
+        "bootstrap_95_percentile_interval": [
+          0.709,
+          1.0
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 0,
+          "1": 13,
+          "2": 9,
+          "3": 1
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 14,
+          "2": 8,
+          "3": 1
+        },
+        "disagreements": [
+          "GLM5-C7"
+        ],
+        "disagreement_steps": {
+          "1-2": 1
+        }
+      }
+    },
+    "non_anchor_cells": {
+      "n": 19,
+      "cells": [
+        "DS41-C5",
+        "DS41-C7",
+        "DS41-C11",
+        "DS41-C14",
+        "GLM5-C7",
+        "GLM5-C8",
+        "GPT6OCT-C13",
+        "GPT6OCT-C14",
+        "GROKV9-C5",
+        "KIMIK3-C3",
+        "KIMIK3-C8",
+        "MIMO26-C7",
+        "MIMO26-C13",
+        "OPUS55-C5",
+        "OPUS55-C12",
+        "OPUS55-C14",
+        "QWNCN-C3",
+        "QWNCN-C7",
+        "QWNCN-C9"
+      ],
+      "coder_a against original": {
+        "n": 19,
+        "agreement_raw": 0.474,
+        "agreeing": 9,
+        "cohen_kappa_unweighted": 0.12,
+        "cohen_kappa_quadratic_weighted": 0.296,
+        "bootstrap_95_percentile_interval": [
+          -0.215,
+          0.447
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 3,
+          "1": 7,
+          "2": 9,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 13,
+          "2": 6,
+          "3": 0
+        },
+        "disagreements": [
+          "GLM5-C7",
+          "GPT6OCT-C14",
+          "GROKV9-C5",
+          "KIMIK3-C3",
+          "MIMO26-C7",
+          "MIMO26-C13",
+          "OPUS55-C12",
+          "QWNCN-C3",
+          "QWNCN-C7",
+          "QWNCN-C9"
+        ],
+        "disagreement_steps": {
+          "1-2": 7,
+          "0-1": 3
+        }
+      },
+      "coder_b against original": {
+        "n": 19,
+        "agreement_raw": 0.684,
+        "agreeing": 13,
+        "cohen_kappa_unweighted": 0.329,
+        "cohen_kappa_quadratic_weighted": 0.329,
+        "bootstrap_95_percentile_interval": [
+          -0.118,
+          0.732
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 0,
+          "1": 11,
+          "2": 8,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 13,
+          "2": 6,
+          "3": 0
+        },
+        "disagreements": [
+          "GLM5-C7",
+          "GROKV9-C5",
+          "KIMIK3-C3",
+          "MIMO26-C7",
+          "OPUS55-C12",
+          "QWNCN-C9"
+        ],
+        "disagreement_steps": {
+          "1-2": 6
+        }
+      },
+      "coder_a against coder_b": {
+        "n": 19,
+        "agreement_raw": 0.789,
+        "agreeing": 15,
+        "cohen_kappa_unweighted": 0.642,
+        "cohen_kappa_quadratic_weighted": 0.732,
+        "bootstrap_95_percentile_interval": [
+          0.374,
+          0.899
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 3,
+          "1": 7,
+          "2": 9,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 11,
+          "2": 8,
+          "3": 0
+        },
+        "disagreements": [
+          "GPT6OCT-C14",
+          "MIMO26-C13",
+          "QWNCN-C3",
+          "QWNCN-C7"
+        ],
+        "disagreement_steps": {
+          "0-1": 3,
+          "1-2": 1
+        }
+      },
+      "coder_a against adjudicated": {
+        "n": 19,
+        "agreement_raw": 0.737,
+        "agreeing": 14,
+        "cohen_kappa_unweighted": 0.556,
+        "cohen_kappa_quadratic_weighted": 0.657,
+        "bootstrap_95_percentile_interval": [
+          0.283,
+          0.81
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 0,
+        "level_distribution_left": {
+          "0": 3,
+          "1": 7,
+          "2": 9,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 12,
+          "2": 7,
+          "3": 0
+        },
+        "disagreements": [
+          "GLM5-C7",
+          "GPT6OCT-C14",
+          "MIMO26-C13",
+          "QWNCN-C3",
+          "QWNCN-C7"
+        ],
+        "disagreement_steps": {
+          "1-2": 2,
+          "0-1": 3
+        }
+      },
+      "coder_b against adjudicated": {
+        "n": 19,
+        "agreement_raw": 0.947,
+        "agreeing": 18,
+        "cohen_kappa_unweighted": 0.89,
+        "cohen_kappa_quadratic_weighted": 0.89,
+        "bootstrap_95_percentile_interval": [
+          0.627,
+          1.0
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 1,
+        "level_distribution_left": {
+          "0": 0,
+          "1": 11,
+          "2": 8,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 0,
+          "1": 12,
+          "2": 7,
+          "3": 0
+        },
+        "disagreements": [
+          "GLM5-C7"
+        ],
+        "disagreement_steps": {
+          "1-2": 1
+        }
+      }
+    },
+    "threshold": 0.7,
+    "round_1": {
+      "against_original_coding": {
+        "n": 23,
+        "agreement_raw": 0.913,
+        "agreeing": 21,
+        "cohen_kappa_unweighted": 0.716,
+        "cohen_kappa_quadratic_weighted": 0.882,
+        "bootstrap_95_percentile_interval": [
+          0.465,
+          1.0
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 257,
+        "level_distribution_left": {
+          "0": 19,
+          "1": 3,
+          "2": 1,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 19,
+          "1": 1,
+          "2": 3,
+          "3": 0
+        },
+        "disagreements": [
+          "DS41-C11",
+          "MIMO26-C7"
+        ],
+        "disagreement_steps": {
+          "1-2": 2
+        }
+      },
+      "against_adjudicated_matrix": {
+        "n": 23,
+        "agreement_raw": 0.957,
+        "agreeing": 22,
+        "cohen_kappa_unweighted": 0.856,
+        "cohen_kappa_quadratic_weighted": 0.948,
+        "bootstrap_95_percentile_interval": [
+          0.489,
+          1.0
+        ],
+        "bootstrap_resamples": 20000,
+        "bootstrap_seed": 20261210,
+        "bootstrap_degenerate_resamples": 257,
+        "level_distribution_left": {
+          "0": 19,
+          "1": 2,
+          "2": 2,
+          "3": 0
+        },
+        "level_distribution_right": {
+          "0": 19,
+          "1": 1,
+          "2": 3,
+          "3": 0
+        },
+        "disagreements": [
+          "DS41-C11"
+        ],
+        "disagreement_steps": {
+          "1-2": 1
+        }
+      }
+    },
+    "threshold_met": {
+      "coder_a": false,
+      "coder_b": false
+    }
+  },
+  "compute_script": "analysis/kappa_recode_compute.py",
+  "adjudication_criteria": {
+    "stamped_on": "2026-12-10 21:40:25",
+    "origin": "Written after the two blind codings were known (the decision rule makes adjudication conditional on them) and before any disputed cell's source passage was re-read. They restate the frozen text: the scale and boundary rules of 2026-10-16 and the one worked threshold of the research design (C7).",
+    "rules": [
+      "A1. Level 2 requires that a mechanism of the component be described: the passage says how something is done (who submits, how it is cleaned, how it returns to training), not merely that the component's object is used or matters. A statement that a data source, document or data type is used in training, with no description of its capture, processing or return path, describes no mechanism and is level 1.",
+      "A2. Where the frozen design states a threshold for a component, it binds. For C7 the threshold of level 2 is that the document describes how error type, root cause and correction are recorded together and return to training; a record missing a named part is level 1.",
+      "A3. R2a is a cap, not a ground: it limits a described mechanism to level 2 and cannot by itself raise a statement to level 2.",
+      "A4. R3a is applied as written: a near-construct scores 0; a near-construct that the document explicitly ties to data practice scores 1 with a note.",
+      "A5. R1a is applied as written: data or mechanisms used only for evaluation, release gating or behavioral disclosure score 1.",
+      "A6. For C13 a third party's own publication is not the developer's disclosure of a mechanism; it supports level 2 only when the developer's own arrangement (authorization, incorporation into its process) is disclosed.",
+      "A7. For an operational definition with several parts and no stated threshold, the disclosed part earns 2 when it is the operation the component's name and protocol are about, and 1 when the disclosure shows only an adjacent practice."
+    ],
+    "procedure": "Each disputed cell is read by two further readers who each newly start and work without tools. A reader is given these criteria, the codebook, the component's operational definition and protocol paragraph, and the source passage around the recorded quotes; it is not told the pipeline's other cells or any previous coding. If the two readers agree, their level is the adjudicated level. If they differ, the lower level is adopted and the cell is reported as unresolved."
+  },
+  "adjudication": {
+    "executed_on": "2026-12-10",
+    "disputed_cells": [
+      "GLM5-C7",
+      "GPT6OCT-C14",
+      "GROKV9-C5",
+      "KIMIK3-C3",
+      "MIMO26-C7",
+      "MIMO26-C13",
+      "OPUS55-C12",
+      "QWNCN-C3",
+      "QWNCN-C7",
+      "QWNCN-C9"
+    ],
+    "basis": "every cell on which at least one of the two blind coders differed from the original coding",
+    "readers": "two further newly started readers, each given the adjudication criteria, the codebook, the component's operational definition and protocol paragraph, and the source passage around the recorded quotes; neither was told any earlier level; both reported that they used no tools",
+    "agreement_between_readers": "10/10",
+    "unresolved_cells": [],
+    "decisions": [
+      {
+        "cell_id": "GLM5-C7",
+        "original": 1,
+        "reader_1": 1,
+        "reader_1_rule": "none",
+        "reader_1_criterion": "A2",
+        "reader_1_reason": "Retaining erroneous trajectory segments with the loss masked is a training technique, not a three-part record: no error type is classified and no root cause is attributed. No correction is packaged with them, so the record lacks named parts and stays at 1; R2a cannot lift it (A3).",
+        "reader_2": 1,
+        "reader_2_rule": "none",
+        "reader_2_criterion": "A2",
+        "reader_2_reason": "The sentence says only how error-bearing trajectories return to SFT: erroneous segments are kept but masked in the loss. No error type, no attributed root cause and no packaged correction are described, so the record is missing named parts and cannot reach 2.",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "GPT6OCT-C14",
+        "original": 1,
+        "reader_1": 1,
+        "reader_1_rule": "none",
+        "reader_1_criterion": "A1",
+        "reader_1_reason": "The only statement is that the models were trained on diverse datasets and filtered, including to reduce personal information; the pipeline is named, not described. Nothing is said about parsing terms, feasible-set labels or revocation, and reducing personal information is an adjacent privacy practice.",
+        "reader_2": 1,
+        "reader_2_rule": "R3a",
+        "reader_2_criterion": "A4",
+        "reader_2_reason": "Reducing personal information is a privacy near-construct; the card says nothing about consent terms, feasible-set labels or withdrawal. It scores 1 only because the filtering is explicitly tied to the training pipeline (note: near-construct). As a bare statement of processing with no described path, it could not exceed 1 in any case.",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "GROKV9-C5",
+        "original": 2,
+        "reader_1": 1,
+        "reader_1_rule": "none",
+        "reader_1_criterion": "A1",
+        "reader_1_reason": "The posts say only that a data source (Cursor data) was added in supplementary training. Nothing describes how it is captured, de-identified, composed or returned, so this is a used source, not a mechanism.",
+        "reader_2": 1,
+        "reader_2_rule": "none",
+        "reader_2_criterion": "A1",
+        "reader_2_reason": "The posts say only that a data type, \"Cursor data\", was added in supplementary training. Nothing is said about which signals are captured, de-identification, reward modelling, the anti-gaming mix or the rollback switch, so no mechanism is described.",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "KIMIK3-C3",
+        "original": 1,
+        "reader_1": 2,
+        "reader_1_rule": "R2a",
+        "reader_1_criterion": "A7",
+        "reader_1_reason": "A rule is described: concept nodes of a hierarchical knowledge graph are sampled into a keyword set that guides retrieval of source materials, explicitly to surface underrepresented knowledge and control coverage. That is coverage-driven acquisition from typed cells, the operation C3 is about. It is unquantified, so R2a caps it at 2.",
+        "reader_2": 2,
+        "reader_2_rule": "R2a",
+        "reader_2_criterion": "A7",
+        "reader_2_reason": "The passage describes the coverage operation itself: typed cells (concept nodes of a hierarchical graph), under-represented knowledge as the target, and acquisition dispatched per node through keyword-guided retrieval of public source materials. The deficit-sorted report and the contrast with quotas are not disclosed. With no quantification, R2a caps it at 2.",
+        "adjudicated": 2
+      },
+      {
+        "cell_id": "MIMO26-C7",
+        "original": 1,
+        "reader_1": 2,
+        "reader_1_rule": "R2a",
+        "reader_1_criterion": "A2",
+        "reader_1_reason": "For each reward-hacking case (error type) the model reflects on the faulty reasoning (cause) and revises the turn (correction); the original error stays recognizable in the same example, and the examples go into mid-training. All three named parts and the return path are described. There is no case count, so R2a caps it at 2.",
+        "reader_2": 2,
+        "reader_2_rule": "R2a",
+        "reader_2_criterion": "A2",
+        "reader_2_reason": "For each reward-hacking case one training example keeps the original error recognizable, has the model reflect on the faulty reasoning, and makes the correction in the revised turn explicit; the examples are included in mid-training. Error, cause and correction are thus recorded together with a return path, which meets the C7 threshold. No case count is given, so R2a caps it at 2.",
+        "adjudicated": 2
+      },
+      {
+        "cell_id": "MIMO26-C13",
+        "original": 1,
+        "reader_1": 1,
+        "reader_1_rule": "R1a",
+        "reader_1_criterion": "A6",
+        "reader_1_reason": "The audit is the third party's own evaluation of open-sourced artifacts; no authorization of it by Xiaomi and no incorporation of its findings into its process are disclosed, and open-sourcing is neither. So the publication cannot stand as the developer's mechanism. As an evaluation-only mechanism it stays at 1 under R1a whatever counts it reports.",
+        "reader_2": 1,
+        "reader_2_rule": "none",
+        "reader_2_criterion": "A6",
+        "reader_2_reason": "The audit is the third party's own work on open-sourced artifacts; the passage discloses no authorization of the assessment and no incorporation of its findings into Xiaomi's process. The internal red-team description is only relayed from the technical report, so the second rung is acknowledged but not disclosed as the developer's arrangement.",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "OPUS55-C12",
+        "original": 2,
+        "reader_1": 1,
+        "reader_1_rule": "none",
+        "reader_1_criterion": "A1",
+        "reader_1_reason": "The text says the constitution plays a crucial role in training and gives its scope (mainline, general-access models), but no aggregation rule, operator, weight provenance or connection point. A document said to be used in training without a described mechanism is a mention; the promised system-card openness is behavioral disclosure at most.",
+        "reader_2": 1,
+        "reader_2_rule": "none",
+        "reader_2_criterion": "A1",
+        "reader_2_reason": "The passage says the constitution plays a crucial role in training and states which model lines it covers. It describes no aggregation rule (whose preferences are weighed, operator, weights, revision procedure), so it is a statement that a document is used in training, not a mechanism.",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "QWNCN-C3",
+        "original": 1,
+        "reader_1": 1,
+        "reader_1_rule": "R3a",
+        "reader_1_criterion": "A4",
+        "reader_1_reason": "The passage asserts a broader task spectrum, more languages and security scenarios, and a result that diversity helps; no rule sets acquisition from measured deficits of typed cells. This is the task-diversity near-construct, explicitly tied to the training task collection, so it is 1 with a note.",
+        "reader_2": 1,
+        "reader_2_rule": "R3a",
+        "reader_2_criterion": "A4",
+        "reader_2_reason": "Task diversity is a near-construct: the passage broadens the spectrum of task types with no typed-cell registry, reference or deficit measure. It scores 1 only because the diversity is tied to the RL training data (note: near-construct).",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "QWNCN-C7",
+        "original": 1,
+        "reader_1": 1,
+        "reader_1_rule": "none",
+        "reader_1_criterion": "A2",
+        "reader_1_reason": "Execution-based verification is a filter that rejects hallucinated or non-functional solutions. It attributes no root cause, generates no correction and packages no record: failures are discarded, not returned as three-part data.",
+        "reader_2": 1,
+        "reader_2_rule": "R3a",
+        "reader_2_criterion": "A4",
+        "reader_2_reason": "Execution-verified filtering is a near-construct: failures are detected from runtime signals and the solutions are discarded, with no cause or correction packaged. It scores 1 only because the filter is explicitly tied to SFT data (note: near-construct); under the C7 threshold the level is the same.",
+        "adjudicated": 1
+      },
+      {
+        "cell_id": "QWNCN-C9",
+        "original": 1,
+        "reader_1": 2,
+        "reader_1_rule": "R2a",
+        "reader_1_criterion": "A7",
+        "reader_1_reason": "A written mixing rule is stated: the corpus is primarily natural with a smaller synthetic portion, sized to the minimum required for common user tasks, with a rationale about over-specialization and lost diversity. That is the injection rate as a design parameter, the operation C9 is named for, although not per domain. No ratio is quantified, so R2a caps it at 2.",
+        "reader_2": 2,
+        "reader_2_rule": "R2a",
+        "reader_2_criterion": "A7",
+        "reader_2_reason": "The passage treats the synthetic injection rate as a design parameter: the minimum synthetic needed for common user tasks, over a corpus primarily of natural data, with a stated rationale (over-specialization, reduced response diversity, weaker adaptation). Per-domain ratios and an explicit domain-dependence declaration are not disclosed. With no quantification, R2a caps it at 2.",
+        "adjudicated": 2
+      }
+    ],
+    "changed_cells": [
+      {
+        "cell_id": "GROKV9-C5",
+        "from": 2,
+        "to": 1,
+        "reader_1_reason": "The posts say only that a data source (Cursor data) was added in supplementary training. Nothing describes how it is captured, de-identified, composed or returned, so this is a used source, not a mechanism.",
+        "reader_2_reason": "The posts say only that a data type, \"Cursor data\", was added in supplementary training. Nothing is said about which signals are captured, de-identification, reward modelling, the anti-gaming mix or the rollback switch, so no mechanism is described."
+      },
+      {
+        "cell_id": "KIMIK3-C3",
+        "from": 1,
+        "to": 2,
+        "reader_1_reason": "A rule is described: concept nodes of a hierarchical knowledge graph are sampled into a keyword set that guides retrieval of source materials, explicitly to surface underrepresented knowledge and control coverage. That is coverage-driven acquisition from typed cells, the operation C3 is about. It is unquantified, so R2a caps it at 2.",
+        "reader_2_reason": "The passage describes the coverage operation itself: typed cells (concept nodes of a hierarchical graph), under-represented knowledge as the target, and acquisition dispatched per node through keyword-guided retrieval of public source materials. The deficit-sorted report and the contrast with quotas are not disclosed. With no quantification, R2a caps it at 2."
+      },
+      {
+        "cell_id": "MIMO26-C7",
+        "from": 1,
+        "to": 2,
+        "reader_1_reason": "For each reward-hacking case (error type) the model reflects on the faulty reasoning (cause) and revises the turn (correction); the original error stays recognizable in the same example, and the examples go into mid-training. All three named parts and the return path are described. There is no case count, so R2a caps it at 2.",
+        "reader_2_reason": "For each reward-hacking case one training example keeps the original error recognizable, has the model reflect on the faulty reasoning, and makes the correction in the revised turn explicit; the examples are included in mid-training. Error, cause and correction are thus recorded together with a return path, which meets the C7 threshold. No case count is given, so R2a caps it at 2."
+      },
+      {
+        "cell_id": "OPUS55-C12",
+        "from": 2,
+        "to": 1,
+        "reader_1_reason": "The text says the constitution plays a crucial role in training and gives its scope (mainline, general-access models), but no aggregation rule, operator, weight provenance or connection point. A document said to be used in training without a described mechanism is a mention; the promised system-card openness is behavioral disclosure at most.",
+        "reader_2_reason": "The passage says the constitution plays a crucial role in training and states which model lines it covers. It describes no aggregation rule (whose preferences are weighed, operator, weights, revision procedure), so it is a statement that a document is used in training, not a mechanism."
+      },
+      {
+        "cell_id": "QWNCN-C9",
+        "from": 1,
+        "to": 2,
+        "reader_1_reason": "A written mixing rule is stated: the corpus is primarily natural with a smaller synthetic portion, sized to the minimum required for common user tasks, with a rationale about over-specialization and lost diversity. That is the injection rate as a design parameter, the operation C9 is named for, although not per domain. No ratio is quantified, so R2a caps it at 2.",
+        "reader_2_reason": "The passage treats the synthetic injection rate as a design parameter: the minimum synthetic needed for common user tasks, over a corpus primarily of natural data, with a stated rationale (over-specialization, reduced response diversity, weaker adaptation). Per-domain ratios and an explicit domain-dependence declaration are not disclosed. With no quantification, R2a caps it at 2."
+      }
+    ],
+    "consequence": "The adjudicated levels replace the original levels in analysis/matrix_cells.csv; the original levels of 2026-10-16 remain recorded here under levels.original. The adjudication criteria were written after the blind codings were known, which is a limit of this adjudication."
+  },
+  "adjudicated_levels": {
+    "DS41-C5": 2,
+    "DS41-C6": 2,
+    "DS41-C7": 1,
+    "DS41-C11": 1,
+    "DS41-C14": 1,
+    "GLM5-C7": 1,
+    "GLM5-C8": 2,
+    "GPT6OCT-C5": 1,
+    "GPT6OCT-C6": 1,
+    "GPT6OCT-C13": 1,
+    "GPT6OCT-C14": 1,
+    "GROKV9-C5": 1,
+    "KIMIK3-C3": 2,
+    "KIMIK3-C8": 2,
+    "MIMO26-C7": 2,
+    "MIMO26-C8": 3,
+    "MIMO26-C13": 1,
+    "OPUS55-C5": 1,
+    "OPUS55-C12": 1,
+    "OPUS55-C14": 2,
+    "QWNCN-C3": 1,
+    "QWNCN-C7": 1,
+    "QWNCN-C9": 2
+  }
+}
