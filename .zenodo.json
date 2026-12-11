@@ -1,29 +1,39 @@
 {
-  "title": "Fitting the Practice: A Data Methodology for Frontier Model Training（拟合实践：前沿模型训练的数据方法论）",
+  "title": "Fitting the Practice: A Data Methodology for Frontier Model Training",
+  "version": "v1.2.0",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "<p>This repository contains the manuscript, audit data, and reproduction materials for a practice-flow data methodology for frontier model training — the engineering companion to the human-referential fitting theory of AGI (AGI 人本拟合论). The methodology specifies fourteen protocol components across a four-layer data stack (collection, cleaning, absorption, governance band), organized into three lines: distribution as typed full-spectrum coverage (population × outcome × expertise × typicality), production as perpetual collection (telemetry, organized failure submission, three-part failure records, pseudo-failure discrimination, domain-conditioned mixing, provenance stratification, three-tier absorption), and governance as pluralistic aggregation with institutionalized verification.</p><p>To ground the protocol empirically, a structured disclosure audit scores eight 2026 flagship pipelines (DeepSeek-V4.1-Flash, MiMo-V2.6, GLM-5, Kimi K3, Qwen3-Coder-Next, GPT-6 Sol/Luna, Claude Opus 5.5, Grok V9-Medium) against the fourteen components on a frozen 0–3 disclosed-instantiation scale, every non-zero cell carrying a verbatim quote and locator. Results: 32/112 (mean 0.286); production 0.393, governance 0.333, distribution 0.062; four components absent from all eight disclosures (typed space, coverage monitor, coverage dashboard, provenance stratification); one level-3 cell (MiMo-V2.6 pseudo-failure discrimination). Includes both the English and Chinese editions (LaTeX + PDF), the full coded matrix (112 cells × 19 fields), quotes with fidelity grades, the frozen codebook fixtures, and figures.</p>",
+  "description": "Frontier training discourse is caught between two narratives: the exhaustion of human text and the promise of fully autonomous, experience-driven learning. This paper starts from a different premise, developed in the theory paper (Fitting the Practice, Not the Works: A Human-Referential Theory of AGI): the object of fitting is neither a frozen corpus nor the model's own rollouts, but human practice, the full spectrum and full course of human experience. Three difficulties stand between that premise and an engineering methodology. Practice must be typed before its coverage can be measured; failures must be told apart from gamed rewards and broken environments before they are trained on; and what may be fitted must be decided under consent that can be withdrawn. We specify a practice-flow data methodology as fourteen protocol components arranged across a four-layer data stack and organized into three lines. Distribution is typed full-spectrum coverage (population × outcome × expertise × typicality). Production is perpetual collection (production telemetry, organized failure submission, three-part failure records, pseudo-failure discrimination and environment sanitization, domain-conditioned synthetic mixing, provenance stratification, three-tier absorption). Governance is pluralistic aggregation with institutionalized verification. Mixing ratios are domain-conditional: in verifiable domains synthetic self-sufficiency is already established, whereas open domains lack independent corrective signals, which makes the human practice flow an irreplaceable input there. To ground the protocol empirically, we conduct a structured disclosure audit of eight 2026 flagship pipelines against the fourteen components, scoring disclosed instantiation (0–3) with verbatim quotes. The audit scores 33 points on 112 cells (mean level 0.295). Typed coverage, coverage monitoring, coverage dashboards, and provenance stratification are absent from all eight disclosures. Production-line instantiation (0.411) exceeds governance-line (0.292) and distribution-line (0.094) instantiation, exactly one cell reaches level 3, and the governance line's only cell above level 1 is one pipeline's consent disclosure. A supplementary blind re-coding of all scored cells fell below its pre-registered reliability threshold, with the disagreements lying on the boundary between a mention and a described mechanism; the disputed cells were adjudicated and five levels revised. We close with per-component falsification conditions and the methodology's answers for four communities.",
   "creators": [
     {
-      "name": "Yugui Yu",
+      "name": "Yu, Yugui",
       "affiliation": "YYG Strategy Lab",
-      "orcid": "https://orcid.org/0009-0001-7217-4179"
+      "orcid": "0009-0001-7217-4179"
     }
   ],
   "keywords": [
+    "artificial general intelligence",
+    "AGI",
     "practice-flow data methodology",
     "typed experience coverage",
-    "failure-data pipeline",
+    "failure data",
     "data readiness audit",
+    "foundation model transparency",
+    "disclosed instantiation",
     "human data injection rate",
-    "model collapse",
+    "frontier model training",
     "training data governance",
-    "AGI",
+    "model collapse",
+    "synthetic data",
+    "data flywheel",
     "human-referential fitting theory",
     "人本拟合论",
     "实践流数据方法论",
     "类型化经验覆盖",
-    "就绪度审计"
+    "就绪度审计",
+    "基础模型透明度",
+    "数据飞轮",
+    "模型坍塌"
   ],
   "license": "cc-by-4.0",
   "language": "eng",
@@ -50,6 +60,32 @@
       "resource_type": "publication"
     }
   ],
-  "notes": "Code in analysis/ is licensed MIT; manuscript, figures, and coding data are CC BY 4.0. Author contact: they4897@gmail.com. The audit is single-coder under a frozen codebook with limitations disclosed in Section 6; Cohen's kappa from a 20% stratified blind re-coding (23 cells) is scheduled for 2026-10-30 and will be reported in the next version. All coded claims carry verbatim or near-verbatim quotes with locators; the evidence window closed 2026-10-16.",
-  "version": "v1.1.1"
+  "additional_descriptions": [
+    {
+      "description": "Code in analysis/ is licensed MIT; manuscript, figures, and coding data are CC BY 4.0. Author contact: they4897@gmail.com. The audit was coded by a single coder, an AI coding agent working under the author's supervision, against a frozen codebook (analysis/codebook.md, version 1.1). Two blind re-coding rounds followed, each run by newly started AI coding agents. The pre-registered 20% sample (23 cells, 2026-11-06) reached Cohen's kappa 0.716 (threshold 0.70, met). A supplementary round on all 23 scored cells (2026-12-10) fell below the threshold (0.120 and 0.329 on the 19 cells that are not calibration anchors); the ten disputed cells were adjudicated by two further blind readers, which revised five levels and raised the matrix total from 32 to 33. Records: analysis/kappa_recoding_v1.json and analysis/kappa_recoding_v2.json. All coded claims carry verbatim quotes with locators; the evidence window closed 2026-10-16.",
+      "type": {
+        "id": "notes"
+      }
+    },
+    {
+      "description": "关于前沿训练的讨论，被两种叙事夹在中间：一边是人类文本行将耗尽，一边是完全自主、经验驱动学习的诱人前景。本文从一个不同的前提出发，该前提在理论论文《拟合实践，而非作品：AGI 人本拟合论》中展开。拟合对象既不是冻结的语料，也不是模型自身的 rollout，而是人类的实践，即人类经验的全谱与全程。从这一前提到一门工程方法论，中间有三重困难。实践必须先被类型化，其覆盖才能被测量；失败必须先与被博弈的奖励、损坏的环境区分开，才能被用于训练；什么可以被拟合，必须在可撤回的同意之下决定。我们把一种实践流数据方法论（practice-flow data methodology）具体化为十四个协议要素，排布在一个四层数据栈（data stack）之上，并组织为三条线。分布是类型化的全谱覆盖（人群 × 结果 × 专业度 × 典型性）。生产是永续采集（生产遥测、组织化失败提交、三段式失败记录、伪失败甄别与环境净化、域条件化合成混合、出处分层、三层吸收）。治理是多元聚合，配以制度化验证。混合比率按域设定：在可验证域中，合成自足已然确立；而开放域缺乏独立的纠正信号，在那里人类实践流是不可替代的输入。为了让协议接受经验检验，我们对八条 2026 年前沿模型训练流水线的公开披露材料做了一次结构化披露审计（disclosure audit），按十四个要素逐项评分披露实现度（disclosed instantiation，0–3 级），并附逐字引文。审计结果为 112 个单元格上的 33 分（平均级别 0.295）。类型化覆盖、覆盖监测、覆盖仪表盘与出处分层在全部八份披露材料中缺席。生产线实现度（0.411）高于治理线（0.292）与分布线（0.094），恰好一个单元格达到 3 级，而治理线高于 1 级的单元格只有一个，即一条流水线的同意披露。对全部计分单元格的补充盲重编码未达到预注册的信度门槛，分歧都落在提及与所描述机制的边界上；争议单元格经仲裁后，五个单元格的级别得到修订。我们以逐要素的证伪条件与对四个方向的回应作结。",
+      "type": {
+        "id": "abstract"
+      },
+      "lang": {
+        "id": "zho"
+      }
+    }
+  ],
+  "additional_titles": [
+    {
+      "title": "拟合实践：前沿模型训练的数据方法论",
+      "lang": {
+        "id": "zho"
+      },
+      "type": {
+        "id": "translated-title"
+      }
+    }
+  ]
 }

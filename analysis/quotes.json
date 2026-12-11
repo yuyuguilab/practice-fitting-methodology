@@ -92,17 +92,17 @@
     "access_date": "2026-10-16",
     "quotes": [
       {
-        "text": "participation is voluntary",
+        "text": "on a voluntary basis, return interaction data and feedback",
         "locator": "Sec 5.1.1",
-        "fidelity": "near-verbatim (fetch-reported)"
+        "fidelity": "verbatim"
       }
     ],
     "note": "Voluntary participation at the collection point = consent phenomenon acknowledged; no opt-out / revocation / licensing framework."
   },
   "MIMO26-C7": {
-    "level": 1,
+    "level": 2,
     "confidence": "high",
-    "boundary_rule": "",
+    "boundary_rule": "R2a",
     "source_doc": "arXiv:2610.11959v1",
     "source_type": "tech_report",
     "locator": "Sec 4.2.6 (Mid-Training Alignment Data)",
@@ -119,7 +119,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Two-segment reflection-revision data (error recognizable + explicit correction) used in mid-training alignment. Root-cause segment absent -> below the three-part level-2 threshold (01 Sec 6). Nearest disclosed industry practice to C7 (LEMA-equivalent two-part)."
+    "note": "Mid-training examples built from reward-hacking cases: the original error stays recognizable, the model reflects on the faulty reasoning, and the correction is made explicit in one training example (error, cause and correction recorded together and returned to mid-training). No frozen error taxonomy and no replay environment; no case count -> R2a cap at 2. Changed from 1 on 2026-12-10 after adjudication (criterion A2, kappa_recoding_v2.json): all five later readers (the main-round blind coder, two supplementary blind coders, two adjudication readers) coded 2."
   },
   "MIMO26-C8": {
     "level": 3,
@@ -143,7 +143,7 @@
       {
         "text": "the logged confirmed-hack share remains below 2% throughout the whole training process",
         "locator": "Sec 4.2.6 (Fig 6)",
-        "fidelity": "near-verbatim (spliced)"
+        "fidelity": "verbatim"
       },
       {
         "text": "We retain Git history up to and including the base commit, removing later commits",
@@ -156,14 +156,14 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Only level-3 cell in the matrix: mechanism (three-layer defense: hack-agent red-teaming, periodic offline trajectory audit with reward zeroing, groupwise grader) + quantification (<2% throughout training) + independent third-party audit corroboration (Vals.ai). Confirms the 02 Sec 3.2 calibration candidate."
+    "note": "Only level-3 cell in the matrix: mechanism (three-layer defense: hack-agent red-teaming, periodic offline trajectory audit with reward zeroing, groupwise grader) + a written quantity (<2% throughout training). A third-party audit (Vals.ai) examined the released environments and found residual leaks, so the level rests on mechanism + written quantity, not on corroboration. Confirms the 02 Sec 3.2 calibration candidate; confirmed by both supplementary blind coders on the document's own quantity."
   },
   "MIMO26-C13": {
     "level": 1,
     "confidence": "medium",
     "boundary_rule": "",
     "source_doc": "vals.ai/blogs/mimo-reward-hacking",
-    "source_type": "official_blog",
+    "source_type": "third_party_report",
     "locator": "vals.ai blog, accessed 2026-10-16",
     "access_date": "2026-10-16",
     "quotes": [
@@ -178,7 +178,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Independent (non-commissioned) third-party audit of MiMo RL environments exists as a one-off instance; no institutionalized verifier arrangement disclosed by MiMo itself. Evidence is third-party-published -> confidence medium."
+    "note": "Independent (non-commissioned) third-party audit of MiMo RL environments exists as a one-off instance; no institutionalized verifier arrangement disclosed by MiMo itself. Evidence is third-party-published -> confidence medium. Adjudication 2026-12-10: level 1 confirmed (criterion A6: a third party's own publication is not the developer's disclosure of a mechanism; no authorization or incorporation is disclosed)."
   },
   "GLM5-C7": {
     "level": 1,
@@ -200,7 +200,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Error-aware training (error segments retained + masked in loss). No error-type taxonomy, no root cause, no packaged correction record -> below level-2 threshold."
+    "note": "Error-aware training (error segments retained + masked in loss). No error-type taxonomy, no root cause, no packaged correction record -> below level-2 threshold. Adjudication 2026-12-10: level 1 confirmed by both adjudication readers under the C7 threshold (criterion A2); the later blind coders read the sentence as a mechanism (2)."
   },
   "GLM5-C8": {
     "level": 2,
@@ -222,12 +222,12 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Attribution-based triage: failure reason recorded per sample; environment-collapse failures excluded from training. Exactly the C8 model-vs-environment attribution分流 mechanism. No quantification -> R2a cap at 2."
+    "note": "Attribution-based triage: failure reason recorded per sample; environment-collapse failures excluded from training. Exactly the C8 model-vs-environment attribution mechanism. No quantification -> R2a cap at 2."
   },
   "KIMIK3-C3": {
-    "level": 1,
+    "level": 2,
     "confidence": "high",
-    "boundary_rule": "R3a",
+    "boundary_rule": "R2a",
     "source_doc": "arXiv:2607.24653 (HTML)",
     "source_type": "tech_report",
     "locator": "Sec 4.2.2",
@@ -239,7 +239,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Near construct: knowledge-level underrepresentation surfacing in RL task synthesis, explicitly tied to a data practice -> 1 with R3a note. Not typed (success/failure x expertise) coverage; strict typed-coverage practice remains 0/8."
+    "note": "Knowledge-graph-guided task synthesis: concept nodes of a hierarchical graph are sampled into a keyword set that guides retrieval of public source materials, to surface underrepresented knowledge and control coverage - coverage-driven acquisition (criterion A7). The cells are concept nodes, not the typed cells of C1, and no deficit report is disclosed; unquantified -> R2a cap at 2. Changed from 1 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 2. Strict typed-coverage count remains 0/8."
   },
   "KIMIK3-C8": {
     "level": 2,
@@ -278,12 +278,12 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Near construct: task-diversity awareness in RL task synthesis, tied to a data practice -> 1 with R3a note. Not typed coverage-driven collection."
+    "note": "Near construct: task-diversity awareness in RL task synthesis, tied to a data practice -> 1 with R3a note. Not typed coverage-driven collection. Adjudication 2026-12-10: level 1 confirmed; one blind coder read it as 0."
   },
   "QWNCN-C7": {
     "level": 1,
     "confidence": "high",
-    "boundary_rule": "",
+    "boundary_rule": "R3a",
     "source_doc": "arXiv:2603.00729 (HTML)",
     "source_type": "tech_report",
     "locator": "Sec 4.1 (Filtering with Verification)",
@@ -300,12 +300,12 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Runtime-error / compiler-signal driven verification filtering of training candidates (failure signals as a collection axis). No three-part record structure."
+    "note": "Runtime-error / compiler-signal driven verification filtering of training candidates (failure signals as a collection axis). No three-part record structure. Adjudication 2026-12-10: level 1 confirmed under R3a (verification filtering, a near-construct tied to SFT data; under the C7 threshold the level is the same); one blind coder read it as 0."
   },
   "QWNCN-C9": {
-    "level": 1,
+    "level": 2,
     "confidence": "high",
-    "boundary_rule": "",
+    "boundary_rule": "R2a",
     "source_doc": "arXiv:2603.00729 (HTML)",
     "source_type": "tech_report",
     "locator": "Sec 3.1 (Data)",
@@ -314,7 +314,7 @@
       {
         "text": "the mid-training corpus is composed primarily of natural data, supplemented with a smaller but carefully designed portion of synthetic data",
         "locator": "Sec 3.1",
-        "fidelity": "near-verbatim (spliced)"
+        "fidelity": "verbatim"
       },
       {
         "text": "our goal is to introduce the minimum amount of synthetic data required for the model to reliably perform common user tasks,",
@@ -322,7 +322,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Qualitative natural-dominant mixing philosophy ('minimum synthetic'). No per-domain or per-capability stratification, no collapse-prevention rationale -> not domain-conditioned, below level 2."
+    "note": "Written mixing rule: the mid-training corpus is primarily natural, with a smaller synthetic portion sized to the minimum required for common user tasks, and a stated rationale (over-specialization, reduced response diversity) - the injection rate as a design parameter (criterion A7). Not per domain, no domain-dependence declaration, no numeric ratio -> R2a cap at 2. Changed from 1 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 2."
   },
   "GPT6OCT-C5": {
     "level": 1,
@@ -344,7 +344,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "02 Sec 3.2 frozen calibration anchor (R1a: production hard cases enter evaluation only, regardless of篇幅). 'Safety training reflects real-world use' is a mention without mechanism."
+    "note": "02 Sec 3.2 frozen calibration anchor (R1a: production hard cases enter evaluation only, regardless of length). 'Safety training reflects real-world use' is a mention without mechanism."
   },
   "GPT6OCT-C6": {
     "level": 1,
@@ -356,9 +356,9 @@
     "access_date": "2026-10-16",
     "quotes": [
       {
-        "text": "de-identified ChatGPT conversations users previously flagged for factual errors",
+        "text": "this evaluation measures hallucination rates on de-identified ChatGPT conversations that have previously been flagged as containing factual errors.",
         "locator": "Sec 6.1",
-        "fidelity": "near-verbatim (fetch-reported)"
+        "fidelity": "verbatim"
       }
     ],
     "note": "User-flagged failed conversations -> de-identified evaluation sets (R1a: not a training pipeline). 02 calibration anchor C6=1."
@@ -393,7 +393,7 @@
   "GPT6OCT-C14": {
     "level": 1,
     "confidence": "high",
-    "boundary_rule": "",
+    "boundary_rule": "R3a",
     "source_doc": "deploymentsafety.openai.com/gpt-6-october/capability-threshold-high",
     "source_type": "system_card",
     "locator": "Sec 2 (Model Data and Training)",
@@ -405,7 +405,7 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "PII-reduction filtering = privacy hygiene (near construct); no consent / licensing / forgetting framework in the pipeline disclosure."
+    "note": "PII-reduction filtering = privacy hygiene (near construct); no consent / licensing / forgetting framework in the pipeline disclosure. Adjudication 2026-12-10: level 1 confirmed under R3a (near-construct explicitly tied to the data pipeline); one blind coder read it as 0."
   },
   "OPUS55-C5": {
     "level": 1,
@@ -425,21 +425,21 @@
     "note": "Explicit feedback may train models under an opt-in regime; no training-side mechanism (reward model, anti-gaming mix) described."
   },
   "OPUS55-C12": {
-    "level": 2,
+    "level": 1,
     "confidence": "high",
     "boundary_rule": "",
     "source_doc": "anthropic.com/constitution",
     "source_type": "constitution",
-    "locator": "constitution page, accessed 2026-10-16 (fetch truncated; fidelity note)",
+    "locator": "constitution page, introductory paragraph, accessed 2026-10-16",
     "access_date": "2026-10-16",
     "quotes": [
       {
         "text": "plays a crucial role in our training process, and its content directly shapes Claude's behavior",
-        "locator": "constitution page",
-        "fidelity": "verbatim (from readable portion)"
+        "locator": "introductory paragraph",
+        "fidelity": "verbatim"
       }
     ],
-    "note": "Public, versioned constitution actually used in training (single constitution). No social-choice rule / multi-constitution / persona conditioning disclosed -> 2. Alignment-Assemblies influence (R3, secondary source) kept as background, not coded."
+    "note": "The constitution page states that the constitution plays a crucial role in training and gives its scope (mainline, general-access models). No aggregation rule, no plural value sources and no connection point are described - a document said to be used in training, not a mechanism (criterion A1). Changed from 2 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 1. Alignment-Assemblies influence (secondary source) kept as background, not coded."
   },
   "OPUS55-C14": {
     "level": 2,
@@ -469,9 +469,9 @@
     "note": "Opt-in consent mechanism + incognito exclusion + feedback de-linking + 5-year feedback retention, codified in consumer terms. No pipeline-level feasible-set registry or revocation propagation -> 2."
   },
   "GROKV9-C5": {
-    "level": 2,
+    "level": 1,
     "confidence": "medium",
-    "boundary_rule": "R2a",
+    "boundary_rule": "",
     "source_doc": "x.com/elonmusk/status/2058787384364265734 and /2071184354756477041",
     "source_type": "x_post",
     "locator": "X posts of 2026-05-25 and 2026-06-28, directly read 2026-10-16 (V2)",
@@ -488,6 +488,6 @@
         "fidelity": "verbatim"
       }
     ],
-    "note": "Real developer-tool workflow data (Cursor IDE usage) entering supplementary training - strongest practice-flow announcement case. Collection/cleaning mechanism undisclosed, no quantification -> R2a cap at 2. Row capped at medium per 02 Sec 2.1."
+    "note": "Two posts state that Cursor data was added in supplementary training. No signal type, capture, processing or return path is described - a used data source, not a mechanism (criterion A1; R2a is a cap and cannot raise a statement to 2). Changed from 2 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 1. Row capped at medium per 02 Sec 2.1."
   }
 }

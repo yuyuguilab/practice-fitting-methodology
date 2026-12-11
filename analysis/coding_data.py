@@ -2,29 +2,35 @@
 # -*- coding: utf-8 -*-
 """
 coding_data.py — Readiness audit coding data + descriptive statistics + figures
-Paper 3 "Fitting the Flow" (practice-flow data methodology), analysis stage 03.
+Paper 3 "Fitting the Practice: A Data Methodology for Frontier Model Training",
+analysis stage.
 
 Audit construct: disclosed instantiation (0-3 ordinal) of 14 methodology
 components (C1-C14) across 8 flagship pipelines (5 Group-A tech reports +
 3 Group-B system-card/announcement rows). 8 x 14 = 112 cells.
 
 Data source: single-coder coding executed 2026-10-16 under the frozen codebook
-(02_experiment_protocol.md v1.0, sections 3-4). Every non-zero cell carries at
-least one verbatim English quote + locator (see quotes.json produced by this
-script). Level-0 cells carry search-trace notes. The conditional row
-Qwen3.8-Max was excluded after V1 verification failed to confirm the relayed
-claim (see 03_analysis_report.md section 2.1).
+(codebook.md: scale, boundary rules, search procedure). Every non-zero cell
+carries at least one verbatim English quote + locator (see quotes.json produced
+by this script). Level-0 cells carry search-trace notes. The conditional row
+Qwen3.8-Max was excluded after verification failed to confirm the relayed claim
+(codebook.md, corpus rules). On 2026-12-10 five levels were revised after a supplementary blind
+re-coding and an adjudication (kappa_recoding_v2.json, criteria A1-A7 in codebook.md Sec 9);
+matrix_cells.csv holds the adjudicated matrix and the levels of 2026-10-16 remain in that record.
 
 Outputs (all reproducible, no randomness except the pre-registered recode
 sample which uses a fixed seed):
-  analysis/matrix_cells.csv   - full data dictionary (02 section 7)
+  analysis/matrix_cells.csv   - full data dictionary
   analysis/quotes.json        - per-cell quote library
   stdout                      - Tables 1-4, sensitivity, level distribution,
                                 pilot calibration, recode sample
-  figures/fig1_data_stack_architecture.png  (300 dpi)
-  figures/fig2_readiness_heatmap.png        (300 dpi)
+  figures/fig1_data_stack_architecture.pdf / .png   (vector, and 300 dpi raster)
+  figures/fig2_readiness_heatmap.pdf / .png         (vector, and 300 dpi raster)
 
-Run:  python3 analysis/coding_data.py   (from the _workspace-p3 directory)
+Figures are drawn at print size (6.5 in wide, the text width of the paper) so
+that every label stays at 6.5 pt or larger in the printed PDF.
+
+Run:  python3 analysis/coding_data.py   (from the repository root)
 Deps: python3 stdlib + matplotlib.
 """
 
@@ -35,6 +41,8 @@ import random
 
 import matplotlib
 matplotlib.use("Agg")
+matplotlib.rcParams["pdf.fonttype"] = 42
+matplotlib.rcParams["ps.fonttype"] = 42
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Ellipse
 from matplotlib.colors import ListedColormap
@@ -118,43 +126,43 @@ NONZERO = {
                      note="Single-channel fragment: replay then offline targeted RL (R2 Sec 7 characterization). No three-tier division, no staleness/drift metric. Borderline 0/1 resolved as 1; cell included in the pre-registered recode sample."),
     "DS41-C14": dict(level=1, conf="high", rule="", src="arXiv:2609.19969v1",
                      stype="tech_report", locator="Sec 5.1.1",
-                     quotes=[("participation is voluntary", "Sec 5.1.1", "near-verbatim (fetch-reported)")],
+                     quotes=[("on a voluntary basis, return interaction data and feedback", "Sec 5.1.1", "verbatim")],
                      note="Voluntary participation at the collection point = consent phenomenon acknowledged; no opt-out / revocation / licensing framework."),
     # ---- A2 MiMo-V2.6 ----
-    "MIMO26-C7": dict(level=1, conf="high", rule="", src="arXiv:2610.11959v1",
+    "MIMO26-C7": dict(level=2, conf="high", rule="R2a", src="arXiv:2610.11959v1",
                       stype="tech_report", locator="Sec 4.2.6 (Mid-Training Alignment Data)",
                       quotes=[("The revised reasoning keeps the original error recognizable and makes the correction explicit.", "Sec 4.2.6", "verbatim"),
                               ("adding these examples improved the model's alignment", "Sec 4.2.6", "verbatim")],
-                      note="Two-segment reflection-revision data (error recognizable + explicit correction) used in mid-training alignment. Root-cause segment absent -> below the three-part level-2 threshold (01 Sec 6). Nearest disclosed industry practice to C7 (LEMA-equivalent two-part)."),
+                      note="Mid-training examples built from reward-hacking cases: the original error stays recognizable, the model reflects on the faulty reasoning, and the correction is made explicit in one training example (error, cause and correction recorded together and returned to mid-training). No frozen error taxonomy and no replay environment; no case count -> R2a cap at 2. Changed from 1 on 2026-12-10 after adjudication (criterion A2, kappa_recoding_v2.json): all five later readers (the main-round blind coder, two supplementary blind coders, two adjudication readers) coded 2."),
     "MIMO26-C8": dict(level=3, conf="high", rule="", src="arXiv:2610.11959v1",
                       stype="tech_report", locator="Sec 4.2.6 / Sec 4.3.2 / Fig 6",
                       quotes=[("A dedicated hack agent then probes the prepared environments for remaining leaks and exploitable weaknesses", "Sec 4.2.6", "verbatim"),
                               ("We regularly audit agent trajectories offline for reward hacking throughout training", "Sec 4.2.6", "verbatim"),
-                              ("the logged confirmed-hack share remains below 2% throughout the whole training process", "Sec 4.2.6 (Fig 6)", "near-verbatim (spliced)"),
+                              ("the logged confirmed-hack share remains below 2% throughout the whole training process", "Sec 4.2.6 (Fig 6)", "verbatim"),
                               ("We retain Git history up to and including the base commit, removing later commits", "Sec 4.2.6", "verbatim"),
                               ("enforce container-level network isolation", "Sec 4.2.6", "verbatim")],
-                      note="Only level-3 cell in the matrix: mechanism (three-layer defense: hack-agent red-teaming, periodic offline trajectory audit with reward zeroing, groupwise grader) + quantification (<2% throughout training) + independent third-party audit corroboration (Vals.ai). Confirms the 02 Sec 3.2 calibration candidate."),
+                      note="Only level-3 cell in the matrix: mechanism (three-layer defense: hack-agent red-teaming, periodic offline trajectory audit with reward zeroing, groupwise grader) + a written quantity (<2% throughout training). A third-party audit (Vals.ai) examined the released environments and found residual leaks, so the level rests on mechanism + written quantity, not on corroboration. Confirms the 02 Sec 3.2 calibration candidate; confirmed by both supplementary blind coders on the document's own quantity."),
     "MIMO26-C13": dict(level=1, conf="medium", rule="", src="vals.ai/blogs/mimo-reward-hacking",
-                       stype="official_blog", locator="vals.ai blog, accessed 2026-10-16",
+                       stype="third_party_report", locator="vals.ai blog, accessed 2026-10-16",
                        quotes=[("We audited all 2,698 coding tasks", "vals.ai blog", "verbatim"),
                                ("in 1,795 of them (67%), the fix commit survives as unreachable objects", "vals.ai blog", "verbatim")],
-                       note="Independent (non-commissioned) third-party audit of MiMo RL environments exists as a one-off instance; no institutionalized verifier arrangement disclosed by MiMo itself. Evidence is third-party-published -> confidence medium."),
+                       note="Independent (non-commissioned) third-party audit of MiMo RL environments exists as a one-off instance; no institutionalized verifier arrangement disclosed by MiMo itself. Evidence is third-party-published -> confidence medium. Adjudication 2026-12-10: level 1 confirmed (criterion A6: a third party's own publication is not the developer's disclosure of a mechanism; no authorization or incorporation is disclosed)."),
     # ---- A3 GLM-5 ----
     "GLM5-C7": dict(level=1, conf="high", rule="", src="arXiv:2602.15763 (HTML)",
                     stype="tech_report", locator="Sec 3.1 (SFT)",
                     quotes=[("Erroneous segments within trajectories are retained but masked out in the loss function", "Sec 3.1", "verbatim"),
                             ("allowing the model to learn error correction behaviors without reinforcing incorrect actions.", "Sec 3.1", "verbatim")],
-                    note="Error-aware training (error segments retained + masked in loss). No error-type taxonomy, no root cause, no packaged correction record -> below level-2 threshold."),
+                    note="Error-aware training (error segments retained + masked in loss). No error-type taxonomy, no root cause, no packaged correction record -> below level-2 threshold. Adjudication 2026-12-10: level 1 confirmed by both adjudication readers under the C7 threshold (criterion A2); the later blind coders read the sentence as a mechanism (2)."),
     "GLM5-C8": dict(level=2, conf="high", rule="R2a", src="arXiv:2602.15763 (HTML)",
                     stype="tech_report", locator="Sec 4.1.2",
                     quotes=[("coding-agent sandboxes can be inherently unstable and may fail for reasons unrelated to the model", "Sec 4.1.2", "verbatim"),
                             ("we record the failure reason for each sample and exclude samples that fail due to environment collapse.", "Sec 4.1.2", "verbatim")],
-                    note="Attribution-based triage: failure reason recorded per sample; environment-collapse failures excluded from training. Exactly the C8 model-vs-environment attribution分流 mechanism. No quantification -> R2a cap at 2."),
+                    note="Attribution-based triage: failure reason recorded per sample; environment-collapse failures excluded from training. Exactly the C8 model-vs-environment attribution mechanism. No quantification -> R2a cap at 2."),
     # ---- A4 Kimi-K3 ----
-    "KIMIK3-C3": dict(level=1, conf="high", rule="R3a", src="arXiv:2607.24653 (HTML)",
+    "KIMIK3-C3": dict(level=2, conf="high", rule="R2a", src="arXiv:2607.24653 (HTML)",
                       stype="tech_report", locator="Sec 4.2.2",
                       quotes=[("Retrieval guided by fine-grained concepts surfaces specialized and underrepresented knowledge", "Sec 4.2.2", "verbatim")],
-                      note="Near construct: knowledge-level underrepresentation surfacing in RL task synthesis, explicitly tied to a data practice -> 1 with R3a note. Not typed (success/failure x expertise) coverage; strict typed-coverage practice remains 0/8."),
+                      note="Knowledge-graph-guided task synthesis: concept nodes of a hierarchical graph are sampled into a keyword set that guides retrieval of public source materials, to surface underrepresented knowledge and control coverage - coverage-driven acquisition (criterion A7). The cells are concept nodes, not the typed cells of C1, and no deficit report is disclosed; unquantified -> R2a cap at 2. Changed from 1 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 2. Strict typed-coverage count remains 0/8."),
     "KIMIK3-C8": dict(level=2, conf="high", rule="R2a", src="arXiv:2607.24653 (HTML)",
                       stype="tech_report", locator="Sec 4.2.4 (Kernel Optimization Tasks)",
                       quotes=[("we develop a hacking-detection system that penalizes reward-hacking strategies such as CUDA graph replay, input caching", "Sec 4.2.4", "verbatim"),
@@ -164,26 +172,26 @@ NONZERO = {
     "QWNCN-C3": dict(level=1, conf="high", rule="R3a", src="arXiv:2603.00729 (HTML)",
                      stype="tech_report", locator="Sec 4.2.3",
                      quotes=[("scaling RL task diversity leads to consistent improvements across multiple coding sub-capabilities.", "Sec 4.2.3", "verbatim")],
-                     note="Near construct: task-diversity awareness in RL task synthesis, tied to a data practice -> 1 with R3a note. Not typed coverage-driven collection."),
-    "QWNCN-C7": dict(level=1, conf="high", rule="", src="arXiv:2603.00729 (HTML)",
+                     note="Near construct: task-diversity awareness in RL task synthesis, tied to a data practice -> 1 with R3a note. Not typed coverage-driven collection. Adjudication 2026-12-10: level 1 confirmed; one blind coder read it as 0."),
+    "QWNCN-C7": dict(level=1, conf="high", rule="R3a", src="arXiv:2603.00729 (HTML)",
                      stype="tech_report", locator="Sec 4.1 (Filtering with Verification)",
                      quotes=[("It evaluates system feedback signals, such as compiler outputs, runtime errors, and environment state changes,", "Sec 4.1", "verbatim"),
                              ("This closed-loop verification process allows us to filter hallucinated or non-functional solutions,", "Sec 4.1", "verbatim")],
-                     note="Runtime-error / compiler-signal driven verification filtering of training candidates (failure signals as a collection axis). No three-part record structure."),
-    "QWNCN-C9": dict(level=1, conf="high", rule="", src="arXiv:2603.00729 (HTML)",
+                     note="Runtime-error / compiler-signal driven verification filtering of training candidates (failure signals as a collection axis). No three-part record structure. Adjudication 2026-12-10: level 1 confirmed under R3a (verification filtering, a near-construct tied to SFT data; under the C7 threshold the level is the same); one blind coder read it as 0."),
+    "QWNCN-C9": dict(level=2, conf="high", rule="R2a", src="arXiv:2603.00729 (HTML)",
                      stype="tech_report", locator="Sec 3.1 (Data)",
-                     quotes=[("the mid-training corpus is composed primarily of natural data, supplemented with a smaller but carefully designed portion of synthetic data", "Sec 3.1", "near-verbatim (spliced)"),
+                     quotes=[("the mid-training corpus is composed primarily of natural data, supplemented with a smaller but carefully designed portion of synthetic data", "Sec 3.1", "verbatim"),
                              ("our goal is to introduce the minimum amount of synthetic data required for the model to reliably perform common user tasks,", "Sec 3.1", "verbatim")],
-                     note="Qualitative natural-dominant mixing philosophy ('minimum synthetic'). No per-domain or per-capability stratification, no collapse-prevention rationale -> not domain-conditioned, below level 2."),
+                     note="Written mixing rule: the mid-training corpus is primarily natural, with a smaller synthetic portion sized to the minimum required for common user tasks, and a stated rationale (over-specialization, reduced response diversity) - the injection rate as a design parameter (criterion A7). Not per domain, no domain-dependence declaration, no numeric ratio -> R2a cap at 2. Changed from 1 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 2."),
     # ---- B1 GPT-6 Sol/Luna October system card ----
     "GPT6OCT-C5": dict(level=1, conf="high", rule="R1a", src="deploymentsafety.openai.com/gpt-6-october/capability-threshold-high",
                        stype="system_card", locator="Sec 3.1.1 / Sec 1",
                        quotes=[("an evaluation set with conversations representative of challenging examples from production data.", "Sec 3.1.1", "verbatim"),
                                ("We also updated the safety training to reflect real-world use", "Sec 1", "verbatim")],
-                       note="02 Sec 3.2 frozen calibration anchor (R1a: production hard cases enter evaluation only, regardless of篇幅). 'Safety training reflects real-world use' is a mention without mechanism."),
+                       note="02 Sec 3.2 frozen calibration anchor (R1a: production hard cases enter evaluation only, regardless of length). 'Safety training reflects real-world use' is a mention without mechanism."),
     "GPT6OCT-C6": dict(level=1, conf="high", rule="R1a", src="deploymentsafety.openai.com/gpt-6-october/capability-threshold-high",
                        stype="system_card", locator="Sec 6.1 (Performance in Cases Flagged by Users)",
-                       quotes=[("de-identified ChatGPT conversations users previously flagged for factual errors", "Sec 6.1", "near-verbatim (fetch-reported)")],
+                       quotes=[("this evaluation measures hallucination rates on de-identified ChatGPT conversations that have previously been flagged as containing factual errors.", "Sec 6.1", "verbatim")],
                        note="User-flagged failed conversations -> de-identified evaluation sets (R1a: not a training pipeline). 02 calibration anchor C6=1."),
     "GPT6OCT-C13": dict(level=1, conf="medium", rule="R1a", src="alignment.openai.com/misalignment-reports (portal) + openai.com/index/model-misalignment-reporting-framework",
                         stype="announcement", locator="portal, accessed 2026-10-16 (announcement page HTTP 403 on 10-16)",
@@ -191,19 +199,19 @@ NONZERO = {
                                 ("where safeguards succeed or fail", "portal", "verbatim"),
                                 ("Reports 19", "portal counter", "verbatim")],
                         note="Institutionalized behavior-disclosure channel (employee-submittable misalignment reports + public portal). R1a: behavior disclosure, not training-corpus adjudication. Portal shows 19 reports as of 2026-10-16 (R1 had recorded 6 at 09-16 launch; cite the live count)."),
-    "GPT6OCT-C14": dict(level=1, conf="high", rule="", src="deploymentsafety.openai.com/gpt-6-october/capability-threshold-high",
+    "GPT6OCT-C14": dict(level=1, conf="high", rule="R3a", src="deploymentsafety.openai.com/gpt-6-october/capability-threshold-high",
                         stype="system_card", locator="Sec 2 (Model Data and Training)",
                         quotes=[("GPT-6 models were trained on diverse datasets and filtered through our data processing pipeline, including to reduce personal information.", "Sec 2", "verbatim")],
-                        note="PII-reduction filtering = privacy hygiene (near construct); no consent / licensing / forgetting framework in the pipeline disclosure."),
+                        note="PII-reduction filtering = privacy hygiene (near construct); no consent / licensing / forgetting framework in the pipeline disclosure. Adjudication 2026-12-10: level 1 confirmed under R3a (near-construct explicitly tied to the data pipeline); one blind coder read it as 0."),
     # ---- B2 Claude Opus 5.5 ----
     "OPUS55-C5": dict(level=1, conf="medium", rule="", src="privacy.claude.com/en/articles/10023580",
                       stype="official_blog", locator="privacy FAQ, accessed 2026-10-16",
                       quotes=[("We may use your feedback to analyze the effectiveness of our Services, conduct research, study user behavior, and train our AI models", "FAQ", "verbatim")],
                       note="Explicit feedback may train models under an opt-in regime; no training-side mechanism (reward model, anti-gaming mix) described."),
-    "OPUS55-C12": dict(level=2, conf="high", rule="", src="anthropic.com/constitution",
-                       stype="constitution", locator="constitution page, accessed 2026-10-16 (fetch truncated; fidelity note)",
-                       quotes=[("plays a crucial role in our training process, and its content directly shapes Claude's behavior", "constitution page", "verbatim (from readable portion)")],
-                       note="Public, versioned constitution actually used in training (single constitution). No social-choice rule / multi-constitution / persona conditioning disclosed -> 2. Alignment-Assemblies influence (R3, secondary source) kept as background, not coded."),
+    "OPUS55-C12": dict(level=1, conf="high", rule="", src="anthropic.com/constitution",
+                       stype="constitution", locator="constitution page, introductory paragraph, accessed 2026-10-16",
+                       quotes=[("plays a crucial role in our training process, and its content directly shapes Claude's behavior", "introductory paragraph", "verbatim")],
+                       note="The constitution page states that the constitution plays a crucial role in training and gives its scope (mainline, general-access models). No aggregation rule, no plural value sources and no connection point are described - a document said to be used in training, not a mechanism (criterion A1). Changed from 2 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 1. Alignment-Assemblies influence (secondary source) kept as background, not coded."),
     "OPUS55-C14": dict(level=2, conf="medium", rule="R2a", src="privacy.claude.com/en/articles/10023580",
                        stype="official_blog", locator="privacy FAQ, accessed 2026-10-16",
                        quotes=[("You choose to allow us to use your chats and coding sessions to improve Claude", "FAQ", "verbatim"),
@@ -211,11 +219,11 @@ NONZERO = {
                                ("We de-link your feedback from your user ID (e.g. email address) before it's used by Anthropic.", "FAQ", "verbatim")],
                        note="Opt-in consent mechanism + incognito exclusion + feedback de-linking + 5-year feedback retention, codified in consumer terms. No pipeline-level feasible-set registry or revocation propagation -> 2."),
     # ---- B3 Grok V9-Medium ----
-    "GROKV9-C5": dict(level=2, conf="medium", rule="R2a", src="x.com/elonmusk/status/2058787384364265734 and /2071184354756477041",
+    "GROKV9-C5": dict(level=1, conf="medium", rule="", src="x.com/elonmusk/status/2058787384364265734 and /2071184354756477041",
                       stype="x_post", locator="X posts of 2026-05-25 and 2026-06-28, directly read 2026-10-16 (V2)",
                       quotes=[("A lot of Cursor data was added in supplementary training and there is more to come.", "X post 2058787384364265734, 2026-05-25", "verbatim"),
                               ("Grok 4.5, based on our 1.5T V9 foundation model, with Cursor data added in supplemental training, is now in private beta", "X post 2071184354756477041, 2026-06-28", "verbatim")],
-                      note="Real developer-tool workflow data (Cursor IDE usage) entering supplementary training - strongest practice-flow announcement case. Collection/cleaning mechanism undisclosed, no quantification -> R2a cap at 2. Row capped at medium per 02 Sec 2.1."),
+                      note="Two posts state that Cursor data was added in supplementary training. No signal type, capture, processing or return path is described - a used data source, not a mechanism (criterion A1; R2a is a cap and cannot raise a statement to 2). Changed from 2 on 2026-12-10 after adjudication (kappa_recoding_v2.json): both supplementary blind coders and both adjudication readers coded 1. Row capped at medium per 02 Sec 2.1."),
 }
 
 # ----------------------------------------------------------------------------
@@ -290,7 +298,8 @@ def report():
     A = out.append
     A("=" * 100)
     A("READINESS AUDIT - DESCRIPTIVE STATISTICS (8 flagships x 14 components = 112 cells)")
-    A("Construct: disclosed instantiation. Access/coding date 2026-10-16. Single coder.")
+    A("Construct: disclosed instantiation. Access/coding date 2026-10-16. Single coder; five levels revised 2026-12-10 "
+      "after the supplementary blind re-coding and adjudication (see the change log below).")
     A("=" * 100)
 
     # --- Table 1: full matrix ---
@@ -322,9 +331,10 @@ def report():
             mark = "<-- no practice >= level 2"
         A(f"{cid:<6}{name:<32}{fmt(sum(vals)/8):>7}{dist[0]:>4}{dist[1]:>4}{dist[2]:>4}{dist[3]:>4}  {mark}")
     near = [k for k, d in NONZERO.items() if d["rule"] == "R3a"]
-    A(f"R3a near-construct cells (coded 1, near construct only): {', '.join(near)}")
-    A(f"Strict typed-coverage practice count for C3 (excluding R3a near constructs): "
-      f"{sum(1 for f, *_ in FLAGSHIPS if LEVEL[f'{f}-C3'] > 0 and f'{f}-C3' not in near)}/8.")
+    A(f"R3a near-construct cells (near construct only, coded 1): {', '.join(near)}")
+    A("C3 cells scored without R3a (coverage-driven acquisition over concept nodes, not the typed cells of C1): "
+      f"{sum(1 for f, *_ in FLAGSHIPS if LEVEL[f'{f}-C3'] > 0 and f'{f}-C3' not in near)}/8; "
+      "under the strict C1-typed definition the count is 0/8.")
 
     # --- Table 3: per flagship ---
     A("")
@@ -387,24 +397,29 @@ def report():
       f"{', '.join(cid for cid in COMP_IDS if all(LEVEL[f'{f}-{cid}']==0 for f,*_ in FLAGSHIPS))}")
     A("  C7 max level under high-only: "
       f"{max(LEVEL[f'{f}-C7'] for f,*_ in FLAGSHIPS if CONF.get(f'{f}-C7','medium')=='high')} "
-      "(unchanged; all C7 evidence is high-confidence) -> CC3 gap claim stable.")
+      "(unchanged; all C7 evidence is high-confidence).")
 
     # --- Pilot calibration ---
     A("")
     A("PILOT CALIBRATION (5 cells, 02 Sec 5.1) - outcomes:")
     pilot = [("DS41-C6", 2, "frozen anchor, matched"),
              ("GPT6OCT-C5", 1, "frozen R1a anchor, matched"),
-             ("MIMO26-C8", 3, "candidate confirmed as 3 (mechanism + <2% + Vals.ai)"),
+             ("MIMO26-C8", 3, "candidate confirmed as 3 (mechanism + <2%)"),
              ("GLM5-C7", 1, "explored -> 1 (error-masking below three-part threshold)"),
-             ("GROKV9-C5", 2, "medium-path confirmed (R2a cap)")]
+             ("GROKV9-C5", 2, "explored -> 2 (R2a cap), later adjudicated to 1")]
     for k, lv, note in pilot:
-        A(f"  {k:<12} coded {lv}  - {note}")
+        A(f"  {k:<12} coded {lv} on 2026-10-16  - {note}")
+    A("  The single coder checked its own five pilot codings against the three frozen anchors and two open cells; "
+      "no second coder took part in the pilot.")
     A("  Divergences from pre-expectation: none at variance>0; GLM5-C7 resolved 0/1 borderline as 1 by threshold rule.")
+    A("  CHANGE LOG 2026-12-10 (supplementary blind re-coding + adjudication, kappa_recoding_v2.json): "
+      "GROKV9-C5 2->1, OPUS55-C12 2->1, KIMIK3-C3 1->2, MIMO26-C7 1->2, QWNCN-C9 1->2; total 32 -> 33.")
 
     # --- Recode sample (pre-registered) ---
     rng = random.Random(20261016)
     A("")
-    A("RECODE SAMPLE (20% = 23 cells, stratified by line 7/11/5 and group; blind recode scheduled 2026-10-30):")
+    A("RECODE SAMPLE (20% = 23 cells, stratified by line 7/11/5, fixed seed; blind recode executed 2026-11-06, "
+      "analysis/kappa_recoding_v1.json):")
     sample = []
     for line, n in (("distribution", 7), ("production", 11), ("governance", 5)):
         pool = sorted(c["cell_id"] for c in line_cells(line))
@@ -418,7 +433,8 @@ def report():
             if c["cell_id"] == cid:
                 c["recode_sample"] = True
     A(f"  Total sample: {len(sample)} cells. kappa target >= .70 (unweighted + quadratic weighted), "
-      "raw agreement reported; single-coder blind recode after 2-week interval.")
+      "raw agreement reported; results in analysis/kappa_recoding_v1.json. A supplementary round on all 23 "
+      "non-zero cells with two further blind coders and an adjudication is recorded in analysis/kappa_recoding_v2.json.")
     return "\n".join(out), sample
 
 
@@ -428,165 +444,147 @@ def report():
 
 LINE_COLORS = {"distribution": "#d95f02", "production": "#2166ac", "governance": "#1b7837"}
 
+def _save(fig, stem):
+    """Save a vector PDF and a 300 dpi raster of the same figure."""
+    out = []
+    for ext in ("pdf", "png"):
+        path = os.path.join(FIG_DIR, stem + "." + ext)
+        fig.savefig(path, dpi=300 if ext == "png" else "figure", bbox_inches="tight",
+                    facecolor="white")
+        out.append(path)
+    plt.close(fig)
+    return out[0]
+
+
 def fig1():
-    fig, ax = plt.subplots(figsize=(14.5, 8.2))
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 62)
+    """Architecture at print size: 6.5 in wide; data units are percent of the width."""
+    fig, ax = plt.subplots(figsize=(6.5, 4.35))
+    ax.set_xlim(0, 102.8)
+    ax.set_ylim(-5, 66.5)
     ax.axis("off")
 
-    def box(x, y, w, h, text, fc, ec="#333333", fs=8.6, tc="white", lw=1.2):
-        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.25",
+    def box(x, y, w, h, text, fc, ec="#333333", fs=6.8, tc="white", lw=0.9):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.12",
                                     fc=fc, ec=ec, lw=lw))
         ax.text(x + w / 2, y + h / 2, text, ha="center", va="center",
-                fontsize=fs, color=tc, linespacing=1.25)
+                fontsize=fs, color=tc, linespacing=1.2)
 
-    # Title
-    ax.text(50, 60.2, "Practice-Flow Data Stack: Four-Layer Pipeline with 14 Methodology Components",
-            ha="center", va="center", fontsize=14.5, fontweight="bold")
-    ax.text(50, 57.9, "Layers = pipeline stages (left to right); colors = three methodology lines "
-                      "(orange: distribution / blue: production / green: governance)",
-            ha="center", va="center", fontsize=9.5, style="italic", color="#444444")
+    # source of the flow
+    ax.add_patch(Ellipse((5.1, 41), 10.0, 17.0, fc="#fef3e2", ec="#d95f02", lw=1.1))
+    ax.text(5.1, 41, "Human\npractice\nflow", ha="center", va="center",
+            fontsize=6.5, color="#8a4b08", fontweight="bold", linespacing=1.3)
 
-    # Human practice flow source
-    ax.add_patch(Ellipse((5, 40), 10, 16, fc="#fef3e2", ec="#d95f02", lw=2))
-    ax.text(5, 40, "Human\npractice\nflow\n$P_t$", ha="center", va="center",
-            fontsize=10.5, color="#8a4b08", fontweight="bold", linespacing=1.4)
-
-    # Layer frames
+    # three pipeline layers
     layers = [
-        (14.5, "COLLECTION\nlayer", [("C3", "Coverage-driven\ncollection"),
-                                      ("C5", "Production\ntelemetry"),
-                                      ("C6", "Organized failure\nsubmission")]),
-        (37.5, "CLEANING\nlayer", [("C7", "Three-part failure\nrecord"),
-                                    ("C8", "Pseudo-failure discrimination\n& sanitization"),
-                                    ("C10", "Provenance\nstratification")]),
-        (60.5, "ABSORPTION\nlayer", [("C9", "Domain-conditioned\nmixing ratio"),
-                                      ("C11", "Three-tier absorption\n(CPT / replay / memory)")]),
+        (14.5, "COLLECTION\nlayer",
+         [("C3", "C3 Coverage-driven\ncollection"),
+          ("C5", "C5 Production\ntelemetry"),
+          ("C6", "C6 Organized\nfailure submission")]),
+        (40.9, "CLEANING\nlayer",
+         [("C7", "C7 Three-part\nfailure record"),
+          ("C8", "C8 Pseudo-failure\ndiscrimination\n& sanitization"),
+          ("C10", "C10 Provenance\nstratification")]),
+        (67.7, "ABSORPTION\nlayer",
+         [("C9", "C9 Domain-\nconditioned mixing"),
+          ("C11", "C11 Three-tier\nabsorption (CPT /\nreplay / memory)")]),
     ]
     for x0, lname, comps in layers:
-        ax.add_patch(FancyBboxPatch((x0, 24.5), 20.5, 30, boxstyle="round,pad=0.3",
-                                    fc="#f7f7f9", ec="#666666", lw=1.4, ls="-"))
-        ax.text(x0 + 10.25, 52.6, lname, ha="center", va="center", fontsize=11,
-                fontweight="bold", color="#333333", linespacing=1.3)
-        y = 44.5
+        ax.add_patch(FancyBboxPatch((x0, 25.0), 22.4, 33.0, boxstyle="round,pad=0.2",
+                                    fc="#f7f7f9", ec="#666666", lw=0.9))
+        ax.text(x0 + 11.2, 53.4, lname, ha="center", va="center", fontsize=7.5,
+                fontweight="bold", color="#333333", linespacing=1.15)
+        y = 43.4
         for cid, name in comps:
             line = next(l for c, n, l, _ in COMPONENTS if c == cid)
-            box(x0 + 1.2, y, 18.1, 6.4, f"{cid}  {name}", LINE_COLORS[line])
-            y -= 8.2
+            box(x0 + 1.1, y, 20.2, 7.2, name, LINE_COLORS[line])
+            y -= 8.5
 
-    # Model
-    ax.add_patch(FancyBboxPatch((84.5, 33), 11, 14, boxstyle="round,pad=0.3",
-                                fc="#e8eef7", ec="#2166ac", lw=2))
-    ax.text(90, 41.5, "Model $\\theta$", ha="center", va="center", fontsize=11.5,
-            fontweight="bold", color="#144a7d")
-    ax.text(90, 37.5, "snapshot of $P_t$\n(period $\\Delta$)", ha="center", va="center",
-            fontsize=8.5, color="#144a7d")
+    # model
+    ax.add_patch(FancyBboxPatch((91.9, 34.5), 10.6, 13.0, boxstyle="round,pad=0.2",
+                                fc="#e8eef7", ec="#2166ac", lw=1.1))
+    ax.text(97.2, 41.0, "Model\nsnapshot\n(cycle \u0394)", ha="center", va="center",
+            fontsize=6.8, color="#144a7d", fontweight="bold", linespacing=1.3)
 
-    # Governance band
-    ax.add_patch(FancyBboxPatch((14.5, 2.5), 81, 17.5, boxstyle="round,pad=0.3",
-                                fc="#f1f8f1", ec="#1b7837", lw=1.6))
-    ax.text(16.5, 17.3, "GOVERNANCE layer (spans all stages)", ha="left", va="center",
-            fontsize=11, fontweight="bold", color="#1b5e20")
-    gov = [("C1", "Typed space"), ("C2", "Coverage monitor"), ("C4", "Coverage dashboard"),
-           ("C12", "Pluralistic\naggregation"), ("C13", "Verifier\ninstitutionalization"),
-           ("C14", "Consent &\nfeasible set")]
-    x = 16.0
-    for cid, name in gov:
-        w = 10.8 if cid not in ("C13",) else 13.5
+    # governance band: two rows of three boxes
+    ax.add_patch(FancyBboxPatch((14.5, 2.0), 79.6, 20.0, boxstyle="round,pad=0.2",
+                                fc="#f1f8f1", ec="#1b7837", lw=1.0))
+    ax.text(16.2, 19.0, "GOVERNANCE band (spans all stages)", ha="left", va="center",
+            fontsize=7.5, fontweight="bold", color="#1b5e20")
+    gov = [("C1", "C1  Typed space"), ("C2", "C2  Coverage monitor"),
+           ("C4", "C4 Coverage\ndashboard"), ("C12", "C12  Pluralistic\naggregation"),
+           ("C13", "C13  Verifier\ninstitutionalization"), ("C14", "C14  Consent &\nfeasible set")]
+    for k, (cid, name) in enumerate(gov):
+        x = 16.1 + (k % 3) * 26.1
+        y = 10.6 if k < 3 else 3.4
         line = next(l for c, n, l, _ in COMPONENTS if c == cid)
-        box(x, 5.2, w, 8.6, f"{cid}\n{name}", LINE_COLORS[line], fs=7.8)
-        x += w + 1.3
+        box(x, y, 24.3, 6.6, name, LINE_COLORS[line])
 
-    # Flow arrows
-    for x0 in (10.2, 33.2, 56.2, 79.2):
-        ax.add_patch(FancyArrowPatch((x0, 39.5), (x0 + 4.1, 39.5),
-                                     arrowstyle="-|>", mutation_scale=22, lw=2.2, color="#333333"))
-    # Deployment feedback loop
-    ax.add_patch(FancyArrowPatch((90, 32.6), (90, -0.8),
-                                 connectionstyle="arc3,rad=0.0", arrowstyle="-",
-                                 lw=1.4, ls=(0, (4, 3)), color="#8a4b08"))
-    ax.add_patch(FancyArrowPatch((90, -0.8), (5, -0.8),
-                                 connectionstyle="arc3,rad=0.0", arrowstyle="-",
-                                 lw=1.4, ls=(0, (4, 3)), color="#8a4b08"))
-    ax.add_patch(FancyArrowPatch((5, -0.8), (5, 31.6),
-                                 connectionstyle="arc3,rad=0.0", arrowstyle="-|>",
-                                 lw=1.4, ls=(0, (4, 3)), color="#8a4b08", mutation_scale=18))
-    ax.text(47, 0.4, "deployment generates new practice  \u2192  the flow never closes (time term)",
-            ha="center", va="center", fontsize=9, color="#8a4b08", style="italic")
+    # flow arrows between the stages
+    for x0, x1 in ((9.9, 14.1), (37.3, 40.5), (63.7, 67.3), (90.4, 91.6)):
+        ax.add_patch(FancyArrowPatch((x0, 41.0), (x1, 41.0),
+                                     arrowstyle="-|>", mutation_scale=7, lw=1.0, color="#333333"))
+    # deployment feedback loop (the temporal clause of the theory)
+    ax.add_patch(FancyArrowPatch((97.2, 34.1), (97.2, -1.8), arrowstyle="-",
+                                 lw=0.9, ls=(0, (4, 3)), color="#8a4b08"))
+    ax.add_patch(FancyArrowPatch((97.2, -1.8), (5.1, -1.8), arrowstyle="-",
+                                 lw=0.9, ls=(0, (4, 3)), color="#8a4b08"))
+    ax.add_patch(FancyArrowPatch((5.1, -1.8), (5.1, 32.0), arrowstyle="-|>",
+                                 lw=0.9, ls=(0, (4, 3)), color="#8a4b08", mutation_scale=9))
+    ax.text(49.7, -3.6, "deployment generates new practice; the flow never closes (the temporal clause)",
+            ha="center", va="center", fontsize=6.5, color="#8a4b08", style="italic")
 
-    # Governance dotted connectors
-    for x0 in (24.75, 47.75, 70.75):
-        ax.add_patch(FancyArrowPatch((x0, 20.4), (x0, 24.1), arrowstyle="-|>",
-                                     mutation_scale=13, lw=1.2, color="#1b7837",
+    # governance connectors
+    for x0 in (25.0, 50.0, 75.0):
+        ax.add_patch(FancyArrowPatch((x0, 22.3), (x0, 24.7), arrowstyle="-|>",
+                                     mutation_scale=7, lw=0.8, color="#1b7837",
                                      linestyle=(0, (2, 2))))
 
     legend_items = [Line2D([0], [0], marker="s", color="w", markerfacecolor=LINE_COLORS[l],
-                           markersize=11, label=LINE_OF[l]) for l in
+                           markersize=6, label=LINE_OF[l]) for l in
                     ("distribution", "production", "governance")]
-    ax.legend(handles=legend_items, loc="upper right", bbox_to_anchor=(1.0, 0.90),
-              frameon=True, fontsize=9, title="Methodology line", title_fontsize=9)
+    ax.legend(handles=legend_items, loc="lower center", bbox_to_anchor=(0.5, 0.945),
+              ncol=3, frameon=False, fontsize=6.8, handletextpad=0.4, columnspacing=1.6)
 
-    path = os.path.join(FIG_DIR, "fig1_data_stack_architecture.png")
-    fig.savefig(path, dpi=300, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-    return path
+    return _save(fig, "fig1_data_stack_architecture")
 
-
-FIG2_SHORT = {"C1": "Typed space", "C2": "Cover. monitor", "C3": "Cover. collect",
-              "C4": "Cover. dashbd", "C5": "Telemetry", "C6": "Submission",
-              "C7": "3-part record", "C8": "Pseudo-fail", "C9": "Mixing ratio",
-              "C10": "Provenance", "C11": "3-tier absorp", "C12": "Aggregation",
-              "C13": "Verifier inst", "C14": "Consent"}
 
 def fig2():
+    """Readiness heatmap at print size; column names are in Table 2 of the paper."""
     M = [[LEVEL[f"{fid}-{cid}"] for cid in COMP_IDS] for fid, *_ in FLAGSHIPS]
     cmap = ListedColormap(["#f2f2f2", "#c6dbef", "#6baed6", "#08519c"])
-    fig, ax = plt.subplots(figsize=(16.5, 6.8))
-    fig.subplots_adjust(left=0.175, right=0.90, top=0.76, bottom=0.10)
+    fig, ax = plt.subplots(figsize=(6.5, 3.05))
+    fig.subplots_adjust(left=0.235, right=0.845, top=0.80, bottom=0.02)
     im = ax.imshow(M, cmap=cmap, vmin=-0.5, vmax=3.5, aspect="auto")
     ax.set_xticks(range(14))
-    ax.set_xticklabels([f"{c}\n{FIG2_SHORT[c]}" for c in COMP_IDS], fontsize=7.6,
-                       linespacing=1.25)
+    ax.set_xticklabels(COMP_IDS, fontsize=7.5)
     ax.set_yticks(range(8))
-    ax.set_yticklabels([f"{lab}  ({grp})" for _, lab, grp, _ in FLAGSHIPS], fontsize=10)
+    ax.set_yticklabels([f"{lab}  ({grp})" for _, lab, grp, _ in FLAGSHIPS], fontsize=7.5)
     ax.xaxis.set_ticks_position("top")
-    ax.xaxis.set_label_position("top")
-    ax.tick_params(axis="x", pad=6)
+    ax.tick_params(axis="x", pad=3, length=2.5)
+    ax.tick_params(axis="y", length=2.5)
     for i in range(8):
         for j in range(14):
             v = M[i][j]
             cell = CELLS[i * 14 + j]
             mark = "*" if (cell["confidence"] == "medium" and v > 0) else ""
-            ax.text(j, i, f"{v}{mark}", ha="center", va="center", fontsize=11,
+            ax.text(j, i, f"{v}{mark}", ha="center", va="center", fontsize=7.5,
                     fontweight="bold" if v > 0 else "normal",
                     color="white" if v >= 2 else "#222222")
-    # group separator + explanatory note line under the title
-    ax.axhline(4.5, color="#111111", lw=2.2)
-    # line separators + line tags below the matrix
+    # A/B boundary
+    ax.axhline(4.5, color="#111111", lw=1.3)
+    # methodology-line boundaries and tags
     for x in (3.5, 10.5):
-        ax.axvline(x, color="#111111", lw=1.6, ls="--")
-    ax.text(1.5, -1.5, "Distribution line", ha="center", fontsize=10, style="italic")
-    ax.text(7.0, -1.5, "Production line", ha="center", fontsize=10, style="italic")
-    ax.text(12.0, -1.5, "Governance line", ha="center", fontsize=10, style="italic")
-    # fine grid
+        ax.axvline(x, color="#111111", lw=0.9, ls="--")
+    for x, tag in ((1.5, "Distribution"), (7.0, "Production"), (12.5, "Governance")):
+        ax.text(x, -1.35, tag, ha="center", va="center", fontsize=7.0, style="italic")
     ax.set_xticks([x - 0.5 for x in range(1, 14)], minor=True)
     ax.set_yticks([y - 0.5 for y in range(1, 8)], minor=True)
-    ax.grid(which="minor", color="white", lw=1.4)
+    ax.grid(which="minor", color="white", lw=0.9)
     ax.tick_params(which="minor", length=0)
-    cb = fig.colorbar(im, ax=ax, ticks=[0, 1, 2, 3], pad=0.015, fraction=0.035)
-    cb.ax.set_yticklabels(["0  no disclosure", "1  mention / eval-only",
-                           "2  component practice", "3  institutionalized"], fontsize=9)
-    ax.set_title("Disclosure-Instantiation Readiness: 8 Flagship Pipelines x 14 Methodology Components\n"
-                 "(* = medium-confidence cell: official announcement / X post / third-party blog; audit window 2026-10-16)",
-                 fontsize=13, pad=58)
-    fig.text(0.5, 0.955,
-             "Rows 1-5 = Group A (tech reports)  |  Rows 6-8 = Group B (system cards / announcements); "
-             "thick line marks the A/B boundary",
-             ha="center", fontsize=9.5, style="italic", color="#333333")
-    path = os.path.join(FIG_DIR, "fig2_readiness_heatmap.png")
-    fig.savefig(path, dpi=300, bbox_inches="tight", facecolor="white")
-    plt.close(fig)
-    return path
+    cb = fig.colorbar(im, ax=ax, ticks=[0, 1, 2, 3], pad=0.03, fraction=0.04)
+    cb.ax.set_yticklabels(["0  none", "1  mention", "2  practice", "3  institutional"], fontsize=7.0)
+    cb.ax.tick_params(length=2)
+    return _save(fig, "fig2_readiness_heatmap")
 
 
 # ----------------------------------------------------------------------------
