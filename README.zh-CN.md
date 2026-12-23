@@ -69,7 +69,7 @@ python3 -I analysis/kappa_recode_compute.py  # 两轮一致率统计
 
 ## 引用
 
-余玉桂. 拟合实践：前沿模型训练的数据方法论. Zenodo, v1.2.0. doi:[10.5281/zenodo.23488465](https://doi.org/10.5281/zenodo.23488465)（概念 DOI，解析到最新版本）.
+余玉桂. 拟合实践：前沿模型训练的数据方法论. Zenodo, v1.2.1. doi:[10.5281/zenodo.23488465](https://doi.org/10.5281/zenodo.23488465)（概念 DOI，解析到最新版本）.
 
 ```bibtex
 @article{yu2026methodology,
@@ -77,7 +77,7 @@ python3 -I analysis/kappa_recode_compute.py  # 两轮一致率统计
   title   = {Fitting the Practice: A Data Methodology for Frontier Model Training},
   journal = {Zenodo},
   year    = {2026},
-  version = {v1.2.0},
+  version = {v1.2.1},
   doi     = {10.5281/zenodo.23488465},
   url     = {https://doi.org/10.5281/zenodo.23488465}
 }

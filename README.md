@@ -69,7 +69,7 @@ The levels of 2026-10-16 are kept in `analysis/kappa_recoding_v2.json`. All code
 
 ## Cite
 
-Yugui Yu. *Fitting the Practice: A Data Methodology for Frontier Model Training*. Zenodo, v1.2.0. doi:[10.5281/zenodo.23488465](https://doi.org/10.5281/zenodo.23488465) (concept DOI; resolves to the latest version).
+Yugui Yu. *Fitting the Practice: A Data Methodology for Frontier Model Training*. Zenodo, v1.2.1. doi:[10.5281/zenodo.23488465](https://doi.org/10.5281/zenodo.23488465) (concept DOI; resolves to the latest version).
 
 ```bibtex
 @article{yu2026methodology,
@@ -77,7 +77,7 @@ Yugui Yu. *Fitting the Practice: A Data Methodology for Frontier Model Training*
   title   = {Fitting the Practice: A Data Methodology for Frontier Model Training},
   journal = {Zenodo},
   year    = {2026},
-  version = {v1.2.0},
+  version = {v1.2.1},
   doi     = {10.5281/zenodo.23488465},
   url     = {https://doi.org/10.5281/zenodo.23488465}
 }
